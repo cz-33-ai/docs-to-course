@@ -12,7 +12,7 @@ Two courses, both generated from the **OpenAI Codex docs** by the **same skill**
 - 🟩 **OpenAI Codex:** [`example-course/codex-onboarding-course-OpenAI/`](./example-course/codex-onboarding-course-OpenAI/index.html)
 - 📊 **How they differ (eval + reproduce prompt):** [`COMPARISON.md`](./COMPARISON.md)
 
-> Live demo (after enabling GitHub Pages): `https://<your-username>.github.io/docs-to-course/example-course/codex-onboarding-course-Claude/`
+> Live demo (after enabling GitHub Pages): `https://cz-33-ai.github.io/docs-to-course/example-course/codex-onboarding-course-Claude/`
 
 ## Why this exists
 
