@@ -50,8 +50,16 @@ docs-to-course/
     └── codex-onboarding-course-OpenAI/      # OpenAI Codex, one-shot
 ```
 
-## License & acknowledgements
+## Acknowledgements
+
+This project was inspired by [Zara Zhang](https://github.com/zarazhangrui)'s
+[**codebase-to-course**](https://github.com/zarazhangrui/codebase-to-course), which turns a
+*codebase* into an interactive course. `docs-to-course` reframes that idea for **product
+documentation** and an **end-user-learning** audience, with an independently written design
+system, interaction engine, and content pipeline.
+
+## License
 
 MIT — see [LICENSE](./LICENSE). All code, content, and design in this repository are original.
-
-Concept inspired by the idea of turning a codebase into an interactive course; this project reframes it for **product documentation** and an **end-user-learning** audience, with an independent design system and interaction engine. "OpenAI" and "Codex" are trademarks of OpenAI; the example courses are independent, unofficial educational material and are not affiliated with or endorsed by OpenAI.
+"OpenAI" and "Codex" are trademarks of OpenAI; the example courses are independent, unofficial
+educational material and are not affiliated with or endorsed by OpenAI.
