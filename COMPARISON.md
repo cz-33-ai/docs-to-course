@@ -45,17 +45,19 @@ Both copied the design system and interaction engine **verbatim**, produced per-
 2. **Voice** — Codex is more aphoristic and opinionated (e.g. *"Codex isn't a search box, it's a colleague who walks into your workshop"*; *"a good task reads like a ticket, not a wish"*). Claude is more compressed and matter-of-fact.
 3. **Tooltip density is close** (16 vs 14) — neither model tooltips as aggressively as the skill asks. That points to a skill fix (make tooltip coverage a hard rule), not a runtime difference.
 
-## Fidelity finding (the one correctness difference)
+## Command fidelity correction
 
 The skill's hardest rule is: **commands and config must be copied verbatim from the docs — never invented.** On the same prompt:
 
-- **Claude:** used only `npm i -g @openai/codex`, which matches the official install page. ✅
-- **OpenAI Codex:** in addition to the correct npm command, introduced `curl -fsSL https://chatgpt.com/codex/install.sh | sh` and `brew install --cask codex`, **neither of which appears on the official Codex CLI install page** (it lists only npm and Homebrew). ⚠️
+- **Claude:** used `npm i -g @openai/codex`.
+- **OpenAI Codex:** used `curl -fsSL https://chatgpt.com/codex/install.sh | sh`, `npm install -g @openai/codex`, and `brew install --cask codex`.
 
-The Codex course is left **unedited** so this stays visible. It's a real, reproducible defect surfaced by running one spec on two agents and diffing — and it motivates a concrete next step: a **command-verification gate** in the skill that extracts every command in the generated course and checks it against the fetched source pages before shipping.
+An earlier review incorrectly classified the Codex-only install commands as invented. That was an evaluator error, not a Codex generation defect: the current official OpenAI Codex quickstart lists the standalone installer, npm, and Homebrew as Codex CLI installation paths.
+
+The generated courses are still left **unedited** so the comparison remains honest. The engineering lesson is narrower and more useful: generated courses that contain copy-paste commands should have a **command-verification gate** that checks commands against the source docs before publishing.
 
 ## Takeaways
 
 - **Portability:** confirmed — same spec, two runtimes, both produce coherent, spec-complete courses.
-- **Interpretation variance** is mostly **length, voice, and structure** — not correctness — *except* command fidelity, where the Codex run drifted and the Claude run did not.
+- **Interpretation variance** is mostly **length, voice, and structure**. This run does not establish a correctness winner.
 - **Skill improvements this surfaced:** (1) add a command-verification pass; (2) make aggressive tooltip coverage a hard rule.

@@ -8,12 +8,12 @@ Point the skill at a docs site, a docs repo, or a folder of Markdown, and it pro
 
 Two courses, both generated from the **OpenAI Codex docs** by the **same skill** with the **same one-shot prompt** — only the runtime differs:
 
-- 🟦 **Claude:** [`example-course/codex-onboarding-course-Claude/`](./example-course/codex-onboarding-course-Claude/index.html)
-- 🟩 **OpenAI Codex:** [`example-course/codex-onboarding-course-OpenAI/`](./example-course/codex-onboarding-course-OpenAI/index.html)
-- 📊 **How they differ (eval + reproduce prompt):** [`COMPARISON.md`](./COMPARISON.md)
+| Runtime | Course | Live demo |
+|---|---|---|
+| Claude | [`example-course/codex-onboarding-course-Claude/`](./example-course/codex-onboarding-course-Claude/index.html) | [Open Claude course](https://cz-33-ai.github.io/docs-to-course/example-course/codex-onboarding-course-Claude/) |
+| OpenAI Codex | [`example-course/codex-onboarding-course-OpenAI/`](./example-course/codex-onboarding-course-OpenAI/index.html) | [Open OpenAI Codex course](https://cz-33-ai.github.io/docs-to-course/example-course/codex-onboarding-course-OpenAI/) |
 
-> Live demo 1 : `https://cz-33-ai.github.io/docs-to-course/example-course/codex-onboarding-course-OpenAI/`
-> Live demo 2: `https://cz-33-ai.github.io/docs-to-course/example-course/codex-onboarding-course-Claude/`
+For the evaluation details and exact reproduction prompt, see [`COMPARISON.md`](./COMPARISON.md).
 
 ## Why this exists
 
@@ -36,7 +36,7 @@ Pedagogy and house rules live in [`references/`](./references): `ingest.md`, `cu
 
 A skill here is a **portable spec**: structured Markdown instructions plus CSS/JS/HTML assets and an explicit, deterministic process. Nothing is bound to a specific model or runtime.
 
-This repo ships the **proof**: the identical spec was run on **two different agents** (Claude and OpenAI Codex). Both copied the assets verbatim, followed the module structure, and produced a coherent course. The differences — and one real fidelity defect found in the Codex run — are documented in [`COMPARISON.md`](./COMPARISON.md). The Codex course is left **raw and unedited** on purpose, so the evaluation is honest.
+This repo ships the **proof**: the identical spec was run on **two different agents** (Claude and OpenAI Codex). Both copied the assets verbatim, followed the module structure, and produced a coherent course. The differences are documented in [`COMPARISON.md`](./COMPARISON.md). Both generated courses are left **raw and unedited** on purpose, so the evaluation is honest.
 
 ## Repository layout
 
@@ -44,7 +44,7 @@ This repo ships the **proof**: the identical spec was run on **two different age
 docs-to-course/
 ├── SKILL.md                       # the skill: audience, process, build steps
 ├── references/                    # ingestion, curriculum, content rules, design system, engine
-├── COMPARISON.md                  # two-runtime evaluation + fidelity finding
+├── COMPARISON.md                  # two-runtime evaluation + reproduce prompt
 └── example-course/
     ├── codex-onboarding-course-Claude/  # Claude, one-shot
     └── codex-onboarding-course-OpenAI/      # OpenAI Codex, one-shot
