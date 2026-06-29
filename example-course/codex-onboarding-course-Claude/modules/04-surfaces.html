@@ -2,93 +2,63 @@
   <div class="module-content">
     <div class="module-header">
       <span class="module-number">04</span>
-      <h2 class="module-title">App、IDE、CLI、云端，到底用哪个？</h2>
-      <p class="module-subtitle">四种入口共用同一个大脑，区别只在“你在哪儿用、怎么用”。选对入口，能省掉一大半折腾。</p>
+      <h2 class="module-title">选对入口</h2>
+      <p class="module-subtitle">App、IDE、CLI、云端共用同一个大脑。先判断本地还是云端,再挑具体入口。</p>
     </div>
 
     <div class="objectives animate-in">
       <span class="objectives-eyebrow">🎯 学完本模块，你将能够</span>
       <ul class="objectives-list">
-        <li>说清 App / IDE / CLI / 云端 四种入口的定位差异</li>
-        <li>先判断本地 vs 云端，再挑具体入口</li>
-        <li>针对常见场景，快速选对该用哪一个</li>
+        <li>说清四个入口各自的定位</li>
+        <li>先用“本地 vs 云端”做第一刀判断</li>
+        <li>针对常见场景选对入口</li>
       </ul>
     </div>
 
     <div class="screen">
-      <h3 class="screen-heading">四种入口一眼对照</h3>
-      <div class="icon-rows">
-        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-1)">🖥️</div><div><strong>Codex App（桌面端）</strong><p>图形界面，能并行跑多个<span class="term" data-definition="线程（Thread）是一个独立的 Codex 会话，包含提示词、模型输出和工具活动。App 可以同时开多个线程并行干活。">线程</span>，内置<span class="term" data-definition="工作树（Worktree）是同一个仓库的第二份 checkout，让 Codex 在隔离的分支里改动，不影响你正在编辑的代码。">工作树</span>、自动化和 Git。最适合新手和需要同时推进多件事的人。</p></div></div>
-        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-2)">🧩</div><div><strong>IDE 扩展</strong><p>装进 VS Code、JetBrains、Cursor、Windsurf。会自动把你当前打开的文件带入上下文，最适合“边写边改”的本地探索。</p></div></div>
-        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-3)">⌨️</div><div><strong>CLI（终端）</strong><p>在终端交互式或脚本化运行。喜欢命令行、想保留对话与 shell 记录、要做自动化的人首选。</p></div></div>
-        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-4)">☁️</div><div><strong>云端 / Web</strong><p>把任务委托到 OpenAI 托管环境远程跑，适合耗时、可并行、不需要你盯着的活。</p></div></div>
+      <h3 class="screen-heading">四个入口一眼对照</h3>
+      <div class="pattern-cards">
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-1)"><div class="pattern-icon" style="background: var(--color-actor-1)">🖥️</div><h4 class="pattern-title">App</h4><p class="pattern-desc">桌面图形界面,能并行多<span class="term" data-definition="线程（Thread）是一个独立的 Codex 会话,包含提示词、输出和工具活动。">线程</span>,适合同时推进多件事。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-2)"><div class="pattern-icon" style="background: var(--color-actor-2)">🧩</div><h4 class="pattern-title">IDE 扩展</h4><p class="pattern-desc">自动带入当前打开的文件,最适合“边写边问”。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-3)"><div class="pattern-icon" style="background: var(--color-actor-3)">⌨️</div><h4 class="pattern-title">CLI</h4><p class="pattern-desc">终端运行,适合脚本化、自动化和命令行党。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-4)"><div class="pattern-icon" style="background: var(--color-actor-4)">☁️</div><h4 class="pattern-title">云端 / Web</h4><p class="pattern-desc">把任务委托到远程并行跑,适合耗时活。</p></div>
       </div>
     </div>
 
     <div class="screen">
-      <h3 class="screen-heading">最关键的一刀：本地 vs 云端</h3>
-      <p>在挑具体入口之前，先想清楚这一刀。它决定了“代码在谁的机器上跑”。</p>
+      <h3 class="screen-heading">最关键的一刀:本地 vs 云端</h3>
       <div class="translation-block animate-in">
-        <div class="translation-code"><span class="translation-label">两种模式</span><pre><code><span class="code-line">Local   → 在你自己的电脑上工作</span>
-<span class="code-line">Cloud   → 在 OpenAI 托管环境远程工作</span></code></pre></div>
+        <div class="translation-code"><span class="translation-label">两种模式</span><pre><code><span class="code-line">Local → 在你自己的电脑上工作</span>
+<span class="code-line">Cloud → 在 OpenAI 托管环境远程工作</span></code></pre></div>
         <div class="translation-english"><span class="translation-label">怎么选</span><div class="translation-lines">
-          <p class="tl"><span class="term" data-definition="Local（本地）指 Codex 在你自己的电脑上工作，直接读写本机文件。">本地</span>：要直接看到改动落在本机、要跑本地服务、要快速来回迭代——选它。</p>
-          <p class="tl"><span class="term" data-definition="Cloud（云端）指 Codex 在 OpenAI 托管环境中远程工作，适合并行、耗时的任务。">云端</span>：任务耗时、想并行跑好几个、不想占着本机——委派给它。</p>
+          <p class="tl"><span class="term" data-definition="Local（本地）指 Codex 在你自己的电脑上工作,直接读写本机文件。">本地</span>:要看到改动落本机、跑本地服务、快速迭代。</p>
+          <p class="tl"><span class="term" data-definition="Cloud（云端）指 Codex 在 OpenAI 托管环境远程工作,适合并行、耗时任务。">云端</span>:任务耗时、想并行、不想占本机。</p>
         </div></div>
       </div>
-      <div class="callout callout-info animate-in">
-        <div class="callout-icon">🔁</div>
-        <div class="callout-content"><strong class="callout-title">两者可以接力</strong><p>常见的高效姿势是“本地规划、云端实现”：在 IDE 里把计划和上下文准备好，再切到云端并行跑实现——云端线程会继承你本地的计划和改动。</p></div>
-      </div>
-    </div>
-
-    <div class="screen">
-      <h3 class="screen-heading">按场景选：如果……就用……</h3>
-      <div class="pattern-cards">
-        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-2)"><div class="pattern-icon" style="background: var(--color-actor-2)">📖</div><h4 class="pattern-title">想读懂手头打开的代码</h4><p class="pattern-desc">→ <strong>IDE 扩展</strong>。它自动带入当前文件，选中即问。</p></div>
-        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-3)"><div class="pattern-icon" style="background: var(--color-actor-3)">🤖</div><h4 class="pattern-title">想写脚本 / 接 CI 自动化</h4><p class="pattern-desc">→ <strong>CLI</strong>。可非交互运行，便于嵌进流水线。</p></div>
-        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-1)"><div class="pattern-icon" style="background: var(--color-actor-1)">🗂️</div><h4 class="pattern-title">想同时推进好几件事</h4><p class="pattern-desc">→ <strong>App</strong>。并行线程 + 工作树，互不干扰。</p></div>
-        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-4)"><div class="pattern-icon" style="background: var(--color-actor-4)">⏳</div><h4 class="pattern-title">有个耗时大重构</h4><p class="pattern-desc">→ <strong>云端</strong>。委派出去并行跑，不占本机。</p></div>
-      </div>
+      <div class="callout callout-info animate-in"><div class="callout-icon">🔁</div><div class="callout-content"><strong class="callout-title">两者可接力</strong><p>常见姿势是“本地规划、云端实现”:IDE 里准备好计划,再切云端并行跑——云端线程会继承你的计划和改动。</p></div></div>
     </div>
 
     <div class="screen">
       <div class="recap animate-in">
         <span class="recap-eyebrow">✅ 本模块小结</span>
         <ul class="recap-list">
-          <li>四种入口共用一个大脑，区别只是“在哪用、怎么用”。</li>
-          <li>先做最关键的一刀：本地（看到改动落本机、快速迭代）vs 云端（耗时、可并行）。</li>
-          <li>边看边问→IDE；脚本自动化→CLI；并行多任务→App；大重构→云端。</li>
-          <li>本地规划与云端实现可以接力，云端会继承你本地的计划与改动。</li>
+          <li>四个入口共用一个大脑,区别只是“在哪用、怎么用”。</li>
+          <li>本地:看到改动落本机、快速迭代;云端:耗时、可并行。</li>
+          <li>边看边问→IDE;脚本→CLI;并行多任务→App;大重构→云端。</li>
         </ul>
       </div>
     </div>
 
     <div class="screen">
-      <h3 class="screen-heading">检验一下</h3>
+      <h3 class="screen-heading">检查一下</h3>
       <div class="quiz-container" id="quiz-m4">
         <div class="scenario-block">
-          <div class="scenario-context"><span class="scenario-label">场景 A</span><p>你正在 VS Code 里读一段不熟的代码，想立刻问“这段是干嘛的”，还希望它自动知道你正在看哪个文件。</p></div>
-          <div class="quiz-question-block" data-correct="b"
-            data-explanation-right="对。IDE 扩展会自动把当前打开的文件带入上下文，最适合这种“选中即问”的本地探索。"
-            data-explanation-wrong="再想想：哪个入口会自动感知你当前打开的文件？那正是为‘边看边问’设计的。">
+          <div class="scenario-context"><span class="scenario-label">场景</span><p>你在 VS Code 里读一段不熟的代码,想立刻问“这段干嘛的”,还希望它自动知道你在看哪个文件。</p></div>
+          <div class="quiz-question-block" data-correct="b" data-explanation-right="对。IDE 扩展会自动带入当前打开的文件,最适合这种“选中即问”。" data-explanation-wrong="再想想:哪个入口会自动感知你当前打开的文件?">
             <div class="quiz-options">
               <button class="quiz-option" data-value="a" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>云端 / Web</span></button>
               <button class="quiz-option" data-value="b" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>IDE 扩展</span></button>
               <button class="quiz-option" data-value="c" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>纯 CLI 脚本</span></button>
-            </div>
-            <div class="quiz-feedback"></div>
-          </div>
-        </div>
-        <div class="scenario-block">
-          <div class="scenario-context"><span class="scenario-label">场景 B</span><p>你有一个预计要跑很久的大重构，希望它并行在远程跑，期间你照常用自己的电脑做别的事。</p></div>
-          <div class="quiz-question-block" data-correct="a"
-            data-explanation-right="对。耗时、可并行、不想占本机的任务，正是云端模式的主场。"
-            data-explanation-wrong="再想想：‘耗时 + 并行 + 不占本机’指向的是哪种模式？">
-            <div class="quiz-options">
-              <button class="quiz-option" data-value="a" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>委派到云端</span></button>
-              <button class="quiz-option" data-value="b" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>本地 CLI 前台跑着等它</span></button>
-              <button class="quiz-option" data-value="c" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>只能在 IDE 里同步等</span></button>
             </div>
             <div class="quiz-feedback"></div>
           </div>

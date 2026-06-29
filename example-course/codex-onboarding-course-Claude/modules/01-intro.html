@@ -2,119 +2,72 @@
   <div class="module-content">
     <div class="module-header">
       <span class="module-number">01</span>
-      <h2 class="module-title">认识 Codex，跑通你的第一个任务</h2>
-      <p class="module-subtitle">五分钟内：搞清楚 Codex 是什么，装好它，然后亲手发出第一条指令，看着它在你的项目里动手。</p>
+      <h2 class="module-title">认识 Codex，跑通第一个任务</h2>
+      <p class="module-subtitle">先搞清楚 Codex 是什么、装在哪，然后立刻发出第一条指令,亲眼看它在你的项目里动手。</p>
     </div>
 
     <div class="objectives animate-in">
       <span class="objectives-eyebrow">🎯 学完本模块，你将能够</span>
       <ul class="objectives-list">
-        <li>用一句话说清 Codex 是什么、能替你做哪几类事</li>
-        <li>在 App 里完成安装、登录、选项目、发出第一条消息</li>
-        <li>看懂一条指令从你 → 模型 → 沙箱 → 回到你审阅的完整旅程</li>
+        <li>说清 Codex 是什么、能替你做哪几类事</li>
+        <li>装好 Codex 并发出第一条安全的指令</li>
+        <li>用“目标 + 上下文 + 完成标准”写出可执行的第一条任务</li>
       </ul>
     </div>
 
     <div class="screen">
-      <h3 class="screen-heading">Codex 到底是什么？</h3>
-      <p>Codex 是 OpenAI 出的<span class="term" data-definition="智能体（Agent）是一个会基于上下文自己推理、调用工具、并一步步完成任务的程序。你给目标，它决定怎么做，而不是你手把手敲每一步。">编码智能体</span>。你用大白话描述想做的事，它就替你读代码、改代码、跑命令。它不是聊天机器人，而更像一个会动手的实习同事。</p>
+      <h3 class="screen-heading">Codex 是会动手的同事，不是搜索框</h3>
+      <p><span class="term" data-definition="智能体（Agent）会基于上下文自己推理、调用工具、并一步步完成任务。你给目标，它决定怎么做。">编码智能体</span> Codex 用大白话接收你的需求,然后替你读代码、改代码、跑命令。</p>
       <div class="icon-rows">
-        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-1)">✍️</div><div><strong>编写代码</strong><p>描述你想构建的东西，它生成贴合你项目结构与约定的代码。</p></div></div>
-        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-2)">🔍</div><div><strong>读懂陌生代码库</strong><p>让它解释复杂或祖传代码，帮你更快搞清楚系统是怎么搭起来的。</p></div></div>
-        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-3)">🐛</div><div><strong>调试并修复</strong><p>出问题时帮你追踪失败点、定位根因、给出有针对性的补丁。</p></div></div>
-        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-4)">⚙️</div><div><strong>自动化重复活</strong><p>重构、测试、迁移这类机械工作交给它，你专注更高层的决策。</p></div></div>
-      </div>
-      <div class="callout callout-info animate-in">
-        <div class="callout-icon">💡</div>
-        <div class="callout-content"><strong class="callout-title">先建立一个心智图</strong><p>把 Codex 想成“会读会写会跑命令的同事”。它的能力强，但也正因为这样，你需要知道它在哪些边界内行动——这是第 2 模块的主题。</p></div>
+        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-1)">✍️</div><div><strong>写代码</strong><p>描述你想要的东西,它生成贴合项目约定的实现。</p></div></div>
+        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-2)">🔍</div><div><strong>读懂代码库</strong><p>解释陌生或祖传代码,帮你快速理解系统。</p></div></div>
+        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-3)">🐛</div><div><strong>调试修复</strong><p>定位根因、给出最小修复并自行验证。</p></div></div>
       </div>
     </div>
 
     <div class="screen">
-      <h3 class="screen-heading">四种入口，挑一个装上</h3>
-      <p>Codex 有四种用法，能力相通，区别只是“你在哪儿用它”。每个 ChatGPT 套餐都已包含 Codex，新手最推荐从桌面 <span class="term" data-definition="Codex App 是用于并行运行多个 Codex 线程的桌面应用，内置工作树、自动化和 Git 功能，支持 macOS 与 Windows。">App</span> 开始。</p>
-      <div class="pattern-cards">
-        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-1)"><div class="pattern-icon" style="background: var(--color-actor-1)">🖥️</div><h4 class="pattern-title">Codex App（推荐）</h4><p class="pattern-desc">桌面端图形界面，支持 macOS / Windows。最适合刚上手的人。</p></div>
-        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-2)"><div class="pattern-icon" style="background: var(--color-actor-2)">🧩</div><h4 class="pattern-title">IDE 扩展</h4><p class="pattern-desc">装进 VS Code、JetBrains、Cursor 等编辑器，边写边用。</p></div>
-        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-3)"><div class="pattern-icon" style="background: var(--color-actor-3)">⌨️</div><h4 class="pattern-title">CLI</h4><p class="pattern-desc">在终端里运行，适合脚本化、自动化和喜欢命令行的人。</p></div>
-        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-4)"><div class="pattern-icon" style="background: var(--color-actor-4)">☁️</div><h4 class="pattern-title">云端 / Web</h4><p class="pattern-desc">在浏览器里把任务委托到 OpenAI 托管环境远程跑。</p></div>
-      </div>
-      <p>第 4 模块会专门讲“什么场景该用哪一个”。现在先按官方四步走，把 App 跑起来。</p>
-      <div class="step-cards">
-        <div class="step-card animate-in"><div class="step-num">1</div><div class="step-body"><strong>下载并安装 Codex App</strong><p>选 macOS（Apple Silicon 或 Intel）或 Windows 版本。</p></div></div>
-        <div class="step-card animate-in"><div class="step-num">2</div><div class="step-body"><strong>打开并登录</strong><p>用 ChatGPT 账号或 OpenAI API key 登录。用 API key 登录时部分功能可能不可用。</p></div></div>
-        <div class="step-card animate-in"><div class="step-num">3</div><div class="step-body"><strong>选择项目</strong><p>选一个你想让 Codex 参与的<span class="term" data-definition="项目（Project）就是你选中、让 Codex 在其中工作的那个代码库或文件夹。">项目</span>文件夹。</p></div></div>
-        <div class="step-card animate-in"><div class="step-num">4</div><div class="step-body"><strong>发出第一条消息</strong><p>确认选中 <span class="term" data-definition="Local（本地模式）指 Codex 在你自己的电脑上工作，直接读写你机器上的文件。与之相对的是云端模式。">Local（本地模式）</span>，让它在你的机器上干活。</p></div></div>
-      </div>
-    </div>
-
-    <div class="screen">
-      <h3 class="screen-heading">发出第一条消息：照着抄就行</h3>
-      <p>第一条指令不用复杂。下面三条都是官方建议的“首次任务”，左边是你输入的话，右边是它会做的事。</p>
+      <h3 class="screen-heading">装上它:从终端最快</h3>
+      <p>Codex 有 App、IDE、CLI、云端四个入口,能力相通。最快上手的是 <span class="term" data-definition="CLI（命令行界面）让你在终端里直接运行 Codex,适合脚本化和自动化。">CLI</span>:</p>
       <div class="translation-block animate-in">
-        <div class="translation-code"><span class="translation-label">你输入</span><pre><code><span class="code-line">告诉我这个项目是做什么的</span>
-<span class="code-line"></span>
-<span class="code-line">在这个仓库里实现一个经典的 Snake 游戏</span>
-<span class="code-line"></span>
-<span class="code-line">以最小且高置信度的改动修复我代码库里的 bug</span></code></pre></div>
-        <div class="translation-english"><span class="translation-label">它会做什么</span><div class="translation-lines">
-          <p class="tl">扫一遍项目文件，用大白话给你总结这个项目的用途和结构。</p>
-          <p class="tl">从零生成一个能跑的小游戏，文件按你项目的约定放好。</p>
-          <p class="tl">先定位 bug，再给出尽量小、尽量稳的修复补丁，而不是大改一通。</p>
+        <div class="translation-code"><span class="translation-label">终端</span><pre><code><span class="code-line">npm i -g @openai/codex</span>
+<span class="code-line">codex</span></code></pre></div>
+        <div class="translation-english"><span class="translation-label">大白话</span><div class="translation-lines">
+          <p class="tl">第一行用 npm 全局安装 Codex CLI。</p>
+          <p class="tl">第二行启动它;首次运行会让你用 ChatGPT 账号或 API key 登录。</p>
         </div></div>
       </div>
-      <div class="callout callout-accent animate-in">
-        <div class="callout-icon">🎯</div>
-        <div class="callout-content"><strong class="callout-title">动手试一下</strong><p>打开 App，选一个你熟悉的小项目，先发“<strong>告诉我这个项目是做什么的</strong>”。这一步零风险（它只读不写），却能立刻让你感受到它“真的读懂了你的代码”。</p></div>
-      </div>
+      <div class="callout callout-info animate-in"><div class="callout-icon">💡</div><div class="callout-content"><strong class="callout-title">不想用终端?</strong><p>新手也可以下载桌面 App,图形界面、选个项目文件夹就能开始,功能一样。</p></div></div>
     </div>
 
     <div class="screen">
-      <h3 class="screen-heading">按下回车后，背后发生了什么</h3>
-      <p>很多人第一次用会担心“它会不会乱改我电脑”。看一遍一条指令的完整旅程，你就明白它是怎么受控的。点“下一步”跟着走。</p>
-      <div class="flow-animation" data-steps='[
-        {"highlight":"flow-actor-1","label":"你用大白话写下一个任务，按回车"},
-        {"highlight":"flow-actor-1","label":"任务发给模型","packet":true,"from":"actor-1","to":"actor-2"},
-        {"highlight":"flow-actor-2","label":"模型思考：要读哪些文件、改哪里、跑什么命令"},
-        {"highlight":"flow-actor-2","label":"动作进入沙箱执行","packet":true,"from":"actor-2","to":"actor-3"},
-        {"highlight":"flow-actor-3","label":"沙箱内：读文件、改代码、跑常规命令，越界则停下来问你"},
-        {"highlight":"flow-actor-3","label":"把改动结果交还给你审阅","packet":true,"from":"actor-3","to":"actor-4"},
-        {"highlight":"flow-actor-4","label":"你查看 diff，满意就保留，不满意就回退或继续追问"}
-      ]'>
-        <div class="flow-actors">
-          <div class="flow-actor" id="flow-actor-1"><div class="flow-actor-icon">🧑</div><span>你</span></div>
-          <div class="flow-actor" id="flow-actor-2"><div class="flow-actor-icon">🧠</div><span>模型</span></div>
-          <div class="flow-actor" id="flow-actor-3"><div class="flow-actor-icon">📦</div><span>沙箱</span></div>
-          <div class="flow-actor" id="flow-actor-4"><div class="flow-actor-icon">👀</div><span>你审阅</span></div>
-        </div>
-        <div class="flow-packet" id="flow-packet"></div>
-        <div class="flow-step-label" id="flow-label">点“下一步”开始</div>
-        <div class="flow-controls"><button class="btn flow-next-btn">下一步</button><button class="btn flow-reset-btn">重来</button><span class="flow-progress"></span></div>
+      <h3 class="screen-heading">第一条任务:目标 + 上下文 + 完成标准</h3>
+      <p>好的第一条任务像工单,不像愿望。先从零风险的“只读”任务开始:</p>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">你输入</span><pre><code><span class="code-line">告诉我这个项目是做什么的</span></code></pre></div>
+        <div class="translation-english"><span class="translation-label">它会做什么</span><div class="translation-lines"><p class="tl">扫一遍项目文件,用大白话总结它的用途和结构——只读不改,零风险,却能立刻验证它读懂了你的代码。</p></div></div>
       </div>
+      <div class="callout callout-accent animate-in"><div class="callout-icon">🎯</div><div class="callout-content"><strong class="callout-title">动手试一下</strong><p>选一个你熟悉的小项目,先发“告诉我这个项目是做什么的”。看它的总结准不准——这是建立信任最快的一步。</p></div></div>
     </div>
 
     <div class="screen">
       <div class="recap animate-in">
         <span class="recap-eyebrow">✅ 本模块小结</span>
         <ul class="recap-list">
-          <li>Codex 是会读写代码、会跑命令的编码智能体，不是普通聊天机器人。</li>
-          <li>四种入口能力相通；新手从桌面 App + 本地模式起步最稳。</li>
-          <li>第一条指令选“只读”任务（如“解释这个项目”）最安全。</li>
-          <li>任何改动都会回到你这里审阅，满意才保留，不满意可回退。</li>
+          <li>Codex 是会读写代码、跑命令的编码智能体,不是聊天机器人。</li>
+          <li>四个入口能力相通;最快上手是 CLI(<code>npm i -g @openai/codex</code>)或桌面 App。</li>
+          <li>第一条任务选“只读”最安全;用“目标+上下文+完成标准”来写。</li>
         </ul>
       </div>
     </div>
 
     <div class="screen">
-      <h3 class="screen-heading">检验一下</h3>
+      <h3 class="screen-heading">检查一下</h3>
       <div class="quiz-container" id="quiz-m1">
         <div class="scenario-block">
-          <div class="scenario-context"><span class="scenario-label">场景</span><p>你刚装好 Codex App，想用一个“零风险”的任务先熟悉它，又怕它乱动你的代码。第一条指令发什么最合适？</p></div>
-          <div class="quiz-question-block" data-correct="b"
-            data-explanation-right="对。让它“解释项目”只需要读文件、不写改动，是体验它能力的最安全方式，也能立刻验证它读懂了你的代码。"
-            data-explanation-wrong="再想想：第一次最好选只读、不改动你文件的任务，先建立信任，再让它动手改东西。">
+          <div class="scenario-context"><span class="scenario-label">场景</span><p>你刚装好 Codex,想先安全地熟悉它,又怕它乱动代码。第一条指令发什么最合适?</p></div>
+          <div class="quiz-question-block" data-correct="b" data-explanation-right="对。让它“解释项目”只读不写,是最安全的试水方式,还能立刻验证它读懂了你的代码。" data-explanation-wrong="再想想:第一次最好选只读、不改文件的任务,先建立信任。">
             <div class="quiz-options">
-              <button class="quiz-option" data-value="a" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>“把整个项目重构成微服务架构”</span></button>
+              <button class="quiz-option" data-value="a" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>“把项目重构成微服务”</span></button>
               <button class="quiz-option" data-value="b" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>“告诉我这个项目是做什么的”</span></button>
               <button class="quiz-option" data-value="c" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>“删掉所有没用的文件”</span></button>
             </div>

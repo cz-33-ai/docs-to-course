@@ -1,0 +1,69 @@
+<section class="module" id="module-5">
+  <div class="module-content">
+    <div class="module-header">
+      <span class="module-number">05</span>
+      <h2 class="module-title">按你的方式配置</h2>
+      <p class="module-subtitle">把约定写下来,Codex 每次都从“已经懂规矩”的状态开始。两件法宝:config.toml 和 AGENTS.md。</p>
+    </div>
+
+    <div class="objectives animate-in">
+      <span class="objectives-eyebrow">🎯 学完本模块，你将能够</span>
+      <ul class="objectives-list">
+        <li>用 <code>config.toml</code> 固定默认模型和沙箱行为</li>
+        <li>用 <code>AGENTS.md</code> 写下持久工作约定</li>
+        <li>理解 AGENTS.md 的分层覆盖</li>
+      </ul>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">config.toml:你的常驻设置</h3>
+      <p><span class="term" data-definition="config.toml 是 Codex 的本地配置文件,CLI 和 IDE 共用。写一次,每次启动都生效。">config.toml</span> 像“设置”页。最常改的是默认模型:</p>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">config.toml</span><pre><code><span class="code-line">model = "gpt-5.5"</span></code></pre></div>
+        <div class="translation-english"><span class="translation-label">大白话</span><div class="translation-lines"><p class="tl">设定默认模型,这样启动时就不必每次手动加 <code>-m</code>。沙箱与审批的默认值也写在这里。</p></div></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">AGENTS.md:写给 Codex 的工作守则</h3>
+      <p>config.toml 管“设置”,<span class="term" data-definition="AGENTS.md 是仓库或用户级的指导文件,Codex 动手前必读,用来提供持久工作约定。">AGENTS.md</span> 管“约定”。Codex 动手前必读:</p>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">~/.codex/AGENTS.md</span><pre><code><span class="code-line">## 工作约定</span>
+<span class="code-line">- 修改 JavaScript 后,始终运行 `npm test`。</span>
+<span class="code-line">- 安装依赖优先用 `pnpm`。</span></code></pre></div>
+        <div class="translation-english"><span class="translation-label">大白话</span><div class="translation-lines"><p class="tl">放在 <code>~/.codex/</code> 下的是<strong>全局</strong>守则,每个仓库都继承。每条都是明确、可执行的约定。</p></div></div>
+      </div>
+      <div class="callout callout-info animate-in"><div class="callout-icon">📏</div><div class="callout-content"><strong class="callout-title">分层覆盖</strong><p>Codex 从仓库根读到当前目录,<strong>越靠近越优先</strong>;子目录用 <code>AGENTS.override.md</code> 做局部覆盖。合并有 32 KiB 上限。</p></div></div>
+    </div>
+
+    <div class="screen">
+      <div class="recap animate-in">
+        <span class="recap-eyebrow">✅ 本模块小结</span>
+        <ul class="recap-list">
+          <li><code>config.toml</code> 管设置,<code>AGENTS.md</code> 管约定。</li>
+          <li>AGENTS.md 越靠近当前目录越优先;用 override 做局部覆盖。</li>
+          <li>合并超 32 KiB 会截断,可拆目录或调大上限。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">检查一下</h3>
+      <div class="quiz-container" id="quiz-m5">
+        <div class="scenario-block">
+          <div class="scenario-context"><span class="scenario-label">场景</span><p>整体规矩是“开 PR 前跑 lint”,但 payments 目录要用 make test-payments。怎么让 payments 走特殊规则、其它照旧?</p></div>
+          <div class="quiz-question-block" data-correct="c" data-explanation-right="对。根目录放通用 AGENTS.md,payments 目录放 AGENTS.override.md;越靠近越优先,payments 内自动走特殊规则。" data-explanation-wrong="再想想:AGENTS.md 分层叠加,越靠近当前目录越优先。在子目录加覆盖文件即可。">
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>所有规则都堆进根目录那一份</span></button>
+              <button class="quiz-option" data-value="b" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>每次进 payments 前手动改全局守则</span></button>
+              <button class="quiz-option" data-value="c" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>根目录通用 AGENTS.md + payments 目录 AGENTS.override.md</span></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-m5')">提交答案</button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-m5')">再试一次</button>
+      </div>
+    </div>
+  </div>
+</section>

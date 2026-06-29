@@ -1,0 +1,78 @@
+<section class="module" id="module-6">
+  <div class="module-content">
+    <div class="module-header">
+      <span class="module-number">06</span>
+      <h2 class="module-title">进阶与排错</h2>
+      <p class="module-subtitle">扩展能力让 Codex 接上更大的世界;安全边界和排错思路,让你放心把更多事交给它。</p>
+    </div>
+
+    <div class="objectives animate-in">
+      <span class="objectives-eyebrow">🎯 学完本模块，你将能够</span>
+      <ul class="objectives-list">
+        <li>认识 MCP、子智能体、技能、自动化几个扩展点</li>
+        <li>用规则做精细授权,而不是一刀切开放</li>
+        <li>按顺序排查常见故障</li>
+      </ul>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">扩展能力地图</h3>
+      <p>不用全记住,先知道有这些东西、大概干嘛用:</p>
+      <div class="pattern-cards">
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-2)"><div class="pattern-icon" style="background: var(--color-actor-2)">🔌</div><h4 class="pattern-title">MCP</h4><p class="pattern-desc"><span class="term" data-definition="MCP（Model Context Protocol）是把 Codex 连接到外部工具和上下文的标准。">连接外部工具</span>的标准协议。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-3)"><div class="pattern-icon" style="background: var(--color-actor-3)">👥</div><h4 class="pattern-title">子智能体</h4><p class="pattern-desc"><span class="term" data-definition="子智能体（Subagent）被派生出来处理部分任务,可并行后合并结果。">分担任务的小助手</span>。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-1)"><div class="pattern-icon" style="background: var(--color-actor-1)">🧰</div><h4 class="pattern-title">技能</h4><p class="pattern-desc"><span class="term" data-definition="技能（Skill）是包含指令、可选脚本的可复用工作流包。">可复用的工作流包</span>。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-5)"><div class="pattern-icon" style="background: var(--color-actor-5)">⏰</div><h4 class="pattern-title">自动化</h4><p class="pattern-desc"><span class="term" data-definition="自动化（Automation）是按计划自动运行的 Codex 任务。">按计划自动跑</span>的任务。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">精细授权:用规则,而不是一刀切</h3>
+      <p>只想为某类命令开个口子?用<span class="term" data-definition="规则（Rules）针对命令前缀设置 allow / prompt / forbid,比直接放大整体权限更安全。">规则</span>,比开 full-access 精准得多:</p>
+      <div class="badge-list">
+        <div class="badge-item animate-in"><code class="badge-code">allow</code><span class="badge-desc">这个命令前缀直接放行。</span></div>
+        <div class="badge-item animate-in"><code class="badge-code">prompt</code><span class="badge-desc">遇到就停下来问你。</span></div>
+        <div class="badge-item animate-in"><code class="badge-code">forbid</code><span class="badge-desc">直接禁止。</span></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">卡住了怎么办</h3>
+      <div class="step-cards">
+        <div class="step-card animate-in"><div class="step-num">1</div><div class="step-body"><strong>它“没权限”做某事?</strong><p>多半是沙箱或审批拦住了;考虑调到 <code>workspace-write</code> 或加一条 allow 规则。</p></div></div>
+        <div class="step-card animate-in"><div class="step-num">2</div><div class="step-body"><strong>没读到你的守则?</strong><p>让它复述 <code>Summarize the current instructions</code>;确认 AGENTS.md 不为空、在对的目录。</p></div></div>
+        <div class="step-card animate-in"><div class="step-num">3</div><div class="step-body"><strong>守则像旧的?</strong><p>在目标目录重启 Codex;它每次运行都会重建指令链,没有要手动清的缓存。</p></div></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="recap animate-in">
+        <span class="recap-eyebrow">✅ 本模块小结</span>
+        <ul class="recap-list">
+          <li>扩展点(MCP/子智能体/技能/自动化)让 Codex 接上更大的世界,按需深入。</li>
+          <li>精细授权优先用规则,而非 full-access。</li>
+          <li>卡住先查沙箱/审批 → 再查 AGENTS.md 是否读到 → 必要时重启。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">检查一下</h3>
+      <div class="quiz-container" id="quiz-m6">
+        <div class="scenario-block">
+          <div class="scenario-context"><span class="scenario-label">场景</span><p>你只想让某一个你信任的命令前缀不再每次询问,其它一切照旧。最稳妥的做法?</p></div>
+          <div class="quiz-question-block" data-correct="b" data-explanation-right="对。为那个命令前缀加一条 allow 规则,精准放行单点,不必放大整体权限。" data-explanation-wrong="再想想:为某一个命令开口子,应该用精细规则,而不是去掉整个沙箱边界。">
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>切到 danger-full-access</span></button>
+              <button class="quiz-option" data-value="b" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>给那个命令前缀加一条 allow 规则</span></button>
+              <button class="quiz-option" data-value="c" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>把审批策略全局设为 never</span></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-m6')">提交答案</button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-m6')">再试一次</button>
+      </div>
+    </div>
+  </div>
+</section>

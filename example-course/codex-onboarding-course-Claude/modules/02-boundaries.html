@@ -1,0 +1,90 @@
+<section class="module" id="module-2">
+  <div class="module-content">
+    <div class="module-header">
+      <span class="module-number">02</span>
+      <h2 class="module-title">Codex 的工作边界</h2>
+      <p class="module-subtitle">沙箱、审批、模型——三个概念决定了它“能动多少、什么时候停下来问你”。懂了它们,你就能预测它的行为。</p>
+    </div>
+
+    <div class="objectives animate-in">
+      <span class="objectives-eyebrow">🎯 学完本模块，你将能够</span>
+      <ul class="objectives-list">
+        <li>区分三种沙箱模式和三种审批策略</li>
+        <li>为本地工作挑出风险最低的组合</li>
+        <li>按任务需要选择模型</li>
+      </ul>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">沙箱:给它一个“游乐场”</h3>
+      <p><span class="term" data-definition="沙箱（Sandbox）是一道强制边界,限制 Codex 的命令能访问或修改哪些东西。">沙箱</span>像游乐场围栏:里面随便弄,翻出围栏前得先喊你一声。三种常见模式:</p>
+      <div class="badge-list">
+        <div class="badge-item animate-in"><code class="badge-code">read-only</code><span class="badge-desc">只能看,不能改,也不能擅自跑命令。最安全。</span></div>
+        <div class="badge-item animate-in"><code class="badge-code">workspace-write</code><span class="badge-desc">能读、能在工作区内改、能跑常规命令。日常默认。</span></div>
+        <div class="badge-item animate-in"><code class="badge-code">danger-full-access</code><span class="badge-desc">不受限制。去掉文件和网络边界,只在确需时用。</span></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">审批:它什么时候会停下来问你</h3>
+      <p>沙箱定义“技术边界”,<span class="term" data-definition="审批策略（Approval policy）决定 Codex 在做某个动作前,什么时候必须停下来征求你同意。">审批策略</span>定义“何时停下问你”。一次任务的流动是这样的——点“下一步”跟着走:</p>
+      <div class="flow-animation" data-steps='[
+        {"highlight":"flow-actor-1","label":"你发出一个任务"},
+        {"highlight":"flow-actor-2","label":"模型规划要做的动作","packet":true,"from":"1","to":"2"},
+        {"highlight":"flow-actor-3","label":"动作进入沙箱执行","packet":true,"from":"2","to":"3"},
+        {"highlight":"flow-actor-3","label":"边界内:直接执行,不打扰你"},
+        {"highlight":"flow-actor-4","label":"要越界:按审批策略停下来问你","packet":true,"from":"3","to":"4"}
+      ]'>
+        <div class="flow-actors">
+          <div class="flow-actor" id="flow-actor-1"><div class="flow-actor-icon">🧑</div><span>你</span></div>
+          <div class="flow-actor" id="flow-actor-2"><div class="flow-actor-icon">🧠</div><span>模型</span></div>
+          <div class="flow-actor" id="flow-actor-3"><div class="flow-actor-icon">📦</div><span>沙箱</span></div>
+          <div class="flow-actor" id="flow-actor-4"><div class="flow-actor-icon">✋</div><span>审批</span></div>
+        </div>
+        <div class="flow-packet" id="flow-packet"></div>
+        <div class="flow-step-label" id="flow-label">点“下一步”开始</div>
+        <div class="flow-controls"><button class="btn flow-next-btn">下一步</button><button class="btn flow-reset-btn">重来</button><span class="flow-progress"></span></div>
+      </div>
+      <div class="callout callout-warning animate-in"><div class="callout-icon">⚠️</div><div class="callout-content"><strong class="callout-title">本地推荐组合</strong><p>日常用 <code>workspace-write</code> + <code>on-request</code>:能改能跑测试,只在要越界时才打断你。别一上来就开 full-access。</p></div></div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">模型:慢但稳,还是快但轻</h3>
+      <p>同一个 Codex 可以换不同<span class="term" data-definition="模型（Model）是 Codex 用来推理和使用工具的 AI 大脑,在能力、速度、成本上各有取舍。">模型</span>。拿不准就用最强的 <code>gpt-5.5</code>,求快求省用 <code>gpt-5.4-mini</code>:</p>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">命令</span><pre><code><span class="code-line">codex -m gpt-5.5</span></code></pre></div>
+        <div class="translation-english"><span class="translation-label">大白话</span><div class="translation-lines"><p class="tl"><code>-m</code> 是 model 的简写,这一条就是“这次用 gpt-5.5”。不指定时它会自动选推荐模型。</p></div></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="recap animate-in">
+        <span class="recap-eyebrow">✅ 本模块小结</span>
+        <ul class="recap-list">
+          <li>沙箱定义“能动什么”,审批定义“何时停下问你”。</li>
+          <li>本地推荐 <code>workspace-write</code> + <code>on-request</code>。</li>
+          <li>拿不准用 <code>gpt-5.5</code>,求快用 <code>gpt-5.4-mini</code>,用 <code>-m</code> 切换。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">检查一下</h3>
+      <div class="quiz-container" id="quiz-m2">
+        <div class="scenario-block">
+          <div class="scenario-context"><span class="scenario-label">场景</span><p>你要它改代码并跑测试,但不想它访问网络或动工作区以外的文件,同时希望它少打断你。</p></div>
+          <div class="quiz-question-block" data-correct="b" data-explanation-right="对。workspace-write 把它框在工作区内,on-request 让它边界内自动推进、只在越界时问你。" data-explanation-wrong="再想想:你要的是能改能跑测试但不越界、且少打断。full-access 去掉了边界,read-only 不能改。">
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>danger-full-access + never</span></button>
+              <button class="quiz-option" data-value="b" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>workspace-write + on-request</span></button>
+              <button class="quiz-option" data-value="c" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>read-only + untrusted</span></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-m2')">提交答案</button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-m2')">再试一次</button>
+      </div>
+    </div>
+  </div>
+</section>
