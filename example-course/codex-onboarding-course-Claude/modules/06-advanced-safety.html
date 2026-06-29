@@ -1,0 +1,104 @@
+<section class="module" id="module-6">
+  <div class="module-content">
+    <div class="module-header">
+      <span class="module-number">06</span>
+      <h2 class="module-title">进阶能力与安全边界</h2>
+      <p class="module-subtitle">当基础工作流顺手了，这些能力让 Codex 接上更大的世界；而安全边界，让你放心地把更多事交给它。</p>
+    </div>
+
+    <div class="objectives animate-in">
+      <span class="objectives-eyebrow">🎯 学完本模块，你将能够</span>
+      <ul class="objectives-list">
+        <li>认识 MCP、子智能体、钩子、插件、自动化、技能六个扩展点</li>
+        <li>用规则做精细授权，而不是一刀切开放权限</li>
+        <li>按顺序排查常见故障，遇到卡顿能自救</li>
+      </ul>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">六个让 Codex 更强的扩展点</h3>
+      <p>不用全记住，先知道“有这么个东西、大概干嘛用”。需要时再回官方文档查细节。</p>
+      <div class="pattern-cards">
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-2)"><div class="pattern-icon" style="background: var(--color-actor-2)">🔌</div><h4 class="pattern-title">MCP</h4><p class="pattern-desc"><span class="term" data-definition="MCP（Model Context Protocol）是把 Codex 连接到外部工具和上下文的标准。通过它，Codex 能调用外部服务、读取外部数据。">把 Codex 接到外部工具</span>的标准协议，让它能用你的其它系统。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-3)"><div class="pattern-icon" style="background: var(--color-actor-3)">👥</div><h4 class="pattern-title">子智能体</h4><p class="pattern-desc"><span class="term" data-definition="子智能体（Subagent）是被派生出来、专门处理部分任务的子级智能体。可以并行干活再合并结果。">派生出来分担任务</span>的小助手，可并行处理后合并结果。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-1)"><div class="pattern-icon" style="background: var(--color-actor-1)">🪝</div><h4 class="pattern-title">钩子</h4><p class="pattern-desc"><span class="term" data-definition="钩子（Hook）是当 Codex 事件匹配时自动运行的处理器，比如工具使用、权限请求或回合停止时触发。">在特定事件触发时自动跑</span>的处理器，用来串自动化。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-4)"><div class="pattern-icon" style="background: var(--color-actor-4)">📦</div><h4 class="pattern-title">插件</h4><p class="pattern-desc"><span class="term" data-definition="插件（Plugin）是可安装的 bundle，用来分发技能、工具和集成。">可安装的能力包</span>，一次分发技能、工具和集成。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-5)"><div class="pattern-icon" style="background: var(--color-actor-5)">⏰</div><h4 class="pattern-title">自动化</h4><p class="pattern-desc"><span class="term" data-definition="自动化（Automation）是按计划或周期自动运行的 Codex 任务，可以报告发现或自行归档。">按计划自动跑</span>的任务，适合定期巡检类工作。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-2)"><div class="pattern-icon" style="background: var(--color-actor-2)">🧰</div><h4 class="pattern-title">技能</h4><p class="pattern-desc"><span class="term" data-definition="技能（Skill）是包含指令、可选脚本或参考资料的可复用工作流包，让 Codex 按既定套路完成某类任务。">可复用的工作流包</span>，把一类任务的套路固化下来。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">精细授权：规则，而不是“一刀切放开”</h3>
+      <p>有时你只想为某一类命令开个口子，又不想把整体权限放大。这时用<span class="term" data-definition="规则（Rules）是允许（allow）、提示（prompt）或禁止（forbid）某些命令前缀及权限例外的策略。比直接扩大整体访问更安全。">规则</span>：针对具体命令前缀设 allow / prompt / forbid，比直接开“完全访问”精准得多。</p>
+      <div class="badge-list">
+        <div class="badge-item animate-in"><code class="badge-code">allow</code><span class="badge-desc">这个命令前缀直接放行，不再每次问。</span></div>
+        <div class="badge-item animate-in"><code class="badge-code">prompt</code><span class="badge-desc">遇到就停下来问你一下。</span></div>
+        <div class="badge-item animate-in"><code class="badge-code">forbid</code><span class="badge-desc">直接禁止，连问都不问。</span></div>
+      </div>
+      <p>如果需要它跨多个目录写文件，也优先用<span class="term" data-definition="可写根目录（Writable roots）是 Codex 被允许修改的目录范围。用它扩展可写位置，比整体去掉沙箱更安全。">可写根目录</span>来扩展可写范围，而不是干脆关掉沙箱。</p>
+      <div class="callout callout-accent animate-in">
+        <div class="callout-icon">🧭</div>
+        <div class="callout-content"><strong class="callout-title">一条总原则</strong><p>需要更宽或更窄的信任边界时，<strong>优先调默认的沙箱模式和审批策略</strong>；只有单点例外才用规则。能用精细授权解决的，就别动用“完全访问”。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">卡住了怎么办</h3>
+      <p>遇到问题时，按这个顺序排查，多数情况能自救：</p>
+      <div class="step-cards">
+        <div class="step-card animate-in"><div class="step-num">1</div><div class="step-body"><strong>它“没权限”做某事？</strong><p>多半是沙箱或审批拦住了。看看是不是该把模式调到 <code>workspace-write</code>，或为这条命令加一条 allow 规则。</p></div></div>
+        <div class="step-card animate-in"><div class="step-num">2</div><div class="step-body"><strong>它好像没读到你的守则？</strong><p>用 <code>codex --ask-for-approval never "Summarize the current instructions."</code> 让它复述；确认 AGENTS.md 不是空文件、且在对的目录。</p></div></div>
+        <div class="step-card animate-in"><div class="step-num">3</div><div class="step-body"><strong>守则像是旧的？</strong><p>在目标目录重启 Codex。它每次运行都会重建指令链，没有需要手动清的缓存。</p></div></div>
+        <div class="step-card animate-in"><div class="step-num">4</div><div class="step-body"><strong>本机沙箱报警（Linux/WSL）？</strong><p>多半缺 <code>bubblewrap</code>。按平台用包管理器装上即可，例如 <code>sudo apt install bubblewrap</code>。</p></div></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="recap animate-in">
+        <span class="recap-eyebrow">✅ 本模块小结</span>
+        <ul class="recap-list">
+          <li>六个扩展点让 Codex 接上更大的世界，先知道有什么、按需深入即可。</li>
+          <li>精细授权优先用规则 / 可写根目录，而不是动用 full-access。</li>
+          <li>卡住先查沙箱与审批、再查 AGENTS.md 是否读到、必要时在目标目录重启。</li>
+          <li>术语表 + 最佳实践指南，是你继续前进最好的入口。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">检验一下</h3>
+      <div class="quiz-container" id="quiz-m6">
+        <div class="scenario-block">
+          <div class="scenario-context"><span class="scenario-label">场景</span><p>你只想让 Codex 在不询问的情况下运行某一个特定命令前缀（比如你信任的构建命令），其它一切照旧。最稳妥的做法是？</p></div>
+          <div class="quiz-question-block" data-correct="b"
+            data-explanation-right="对。为那个命令前缀加一条 allow 规则，就能精准放行单点，而不必把整体权限放大到‘完全访问’。"
+            data-explanation-wrong="再想想：为‘某一个命令’开口子，应该用精细的规则（allow 某前缀），而不是去掉整个沙箱边界。">
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>切到 danger-full-access，一劳永逸</span></button>
+              <button class="quiz-option" data-value="b" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>给那个命令前缀加一条 allow 规则</span></button>
+              <button class="quiz-option" data-value="c" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>把审批策略全局设为 never</span></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-m6')">提交答案</button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-m6')">再试一次</button>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">你已经会了，接下来去哪</h3>
+      <p>回头看，你已经走完了一条完整的路：<strong>认识 Codex → 理解它怎么思考 → 跑通高频工作流 → 选对入口 → 把项目约定写下来 → 用上进阶能力和安全边界</strong>。</p>
+      <div class="icon-rows">
+        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-1)">📚</div><div><strong>遇到不认识的词</strong><p>官方<strong>术语表</strong>收录了 100+ 个 Codex 术语，按 App/CLI/IDE/云端 分门别类，是最好的速查入口。</p></div></div>
+        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-2)">⭐</div><div><strong>想用得更好</strong><p>读官方<strong>最佳实践</strong>指南，尤其是“难任务先做计划”这类经验。</p></div></div>
+        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-3)">🔧</div><div><strong>要深入某个能力</strong><p>config.toml 参考、MCP、子智能体、自动化都有独立文档，按需深入即可。</p></div></div>
+      </div>
+      <div class="callout callout-info animate-in">
+        <div class="callout-icon">🚀</div>
+        <div class="callout-content"><strong class="callout-title">最后一句</strong><p>Codex 的价值不在于你记住了多少配置，而在于你敢把真实任务交给它、并知道它会在边界内行动。现在就去挑一个手头的真任务，试试看。</p></div>
+      </div>
+    </div>
+  </div>
+</section>

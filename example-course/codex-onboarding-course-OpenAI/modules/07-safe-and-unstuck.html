@@ -1,0 +1,116 @@
+<section class="module" id="module-7">
+  <div class="module-content">
+    <div class="module-header">
+      <span class="module-number">07</span>
+      <h2 class="module-title">安全、审查和排错</h2>
+      <p class="module-subtitle">Codex 能动手，所以你要会看边界、看证据、看 diff。稳定使用不是“全放开”，而是知道何时收紧、何时放行。</p>
+    </div>
+
+    <div class="objectives animate-in">
+      <span class="objectives-eyebrow">学完本模块，你将能够</span>
+      <ul class="objectives-list">
+        <li>识别常见卡住状态的第一检查点</li>
+        <li>区分 Codex 没改的文件和 Git 已有变更</li>
+        <li>找到日志、版本和会话信息用于反馈</li>
+        <li>用安全默认值处理网络、审批和敏感数据</li>
+      </ul>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">先问三个问题</h3>
+      <div class="step-cards">
+        <div class="step-card"><div class="step-num">1</div><div class="step-body"><strong>它在等审批吗？</strong><p>很多“卡住”其实是在等你批准命令、网络或外部工具动作。</p></div></div>
+        <div class="step-card"><div class="step-num">2</div><div class="step-body"><strong>当前目录对吗？</strong><p>终端里先跑 `pwd` 或 `git status`，确认 Codex 和你在同一个项目。</p></div></div>
+        <div class="step-card"><div class="step-num">3</div><div class="step-body"><strong>任务太大了吗？</strong><p>如果线程混乱，开新线程，用更小、更具体的 prompt 重来。</p></div></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">看到文件变化，不一定都是 Codex 刚改的</h3>
+      <div class="icon-rows">
+        <div class="icon-row"><div class="icon-circle">Git</div><div><strong>Review panel 看的是 Git 状态</strong><p>项目里原本未提交的变更，也会出现在侧边栏或 diff 面板里。</p></div></div>
+        <div class="icon-row"><div class="icon-circle">Turn</div><div><strong>切到 Last turn changes</strong><p>只想看 Codex 上一轮真正改了什么，就用 last-turn 视图。</p></div></div>
+        <div class="icon-row"><div class="icon-circle">PR</div><div><strong>合并前还要人工审查</strong><p>Codex 可以帮你找 P0/P1 风险，但最终接受改动前要看 diff 和测试结果。</p></div></div>
+      </div>
+      <div class="callout callout-warning">
+        <div class="callout-icon">!</div>
+        <div class="callout-content"><strong class="callout-title">不要把“它说完成”当证据</strong><p>真正的证据是测试输出、diff、复现结果、日志和可回滚的 Git 状态。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">排错时先拿版本和日志</h3>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">命令 / 路径</span>
+          <pre><code><span class="code-line">codex --version</span>
+<span class="code-line">/Applications/Codex.app/Contents/Resources/codex --version</span>
+<span class="code-line">~/Library/Logs/com.openai.codex/YYYY/MM/DD</span>
+<span class="code-line">$CODEX_HOME/sessions</span></code></pre>
+        </div>
+        <div class="translation-english"><span class="translation-label">大白话</span>
+          <div class="translation-lines">
+            <p class="tl">第一行查看你系统里的 CLI 版本。</p>
+            <p class="tl">第二行查看 macOS Codex App 内置的 Codex 版本。</p>
+            <p class="tl">第三行是 macOS App 日志位置。</p>
+            <p class="tl">第四行是本地会话 transcript 默认位置。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">安全默认值</h3>
+      <div class="badge-list">
+        <div class="badge-item"><span class="badge-code">read-only</span><span class="badge-desc">只想咨询、审计或计划时使用。</span></div>
+        <div class="badge-item"><span class="badge-code">workspace-write</span><span class="badge-desc">日常本地开发默认值，允许工作区内改动。</span></div>
+        <div class="badge-item"><span class="badge-code">on-request</span><span class="badge-desc">越界、联网、敏感动作先问你。</span></div>
+        <div class="badge-item"><span class="badge-code">danger-full-access</span><span class="badge-desc">只在隔离、可信、明确需要的环境使用。</span></div>
+      </div>
+      <div class="callout callout-info">
+        <div class="callout-icon">i</div>
+        <div class="callout-content"><strong class="callout-title">网络和 web search 是两件事</strong><p>命令联网会影响本地进程；Codex 的 web search 工具有自己的 cached/live/disabled 设置。不要混在一起判断。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">你的下一步学习地图</h3>
+      <div class="pattern-cards">
+        <div class="pattern-card"><div class="pattern-icon">入</div><div class="pattern-title">Best practices</div><p class="pattern-desc">学习 prompt、计划、验证和 review 的通用习惯。</p></div>
+        <div class="pattern-card"><div class="pattern-icon">配</div><div class="pattern-title">Config basics</div><p class="pattern-desc">把模型、权限、web search、features 配成稳定默认。</p></div>
+        <div class="pattern-card"><div class="pattern-icon">扩</div><div class="pattern-title">Skills / MCP / Plugins</div><p class="pattern-desc">把重复流程和外部工具接进 Codex。</p></div>
+        <div class="pattern-card"><div class="pattern-icon">安</div><div class="pattern-title">Approvals & security</div><p class="pattern-desc">理解沙箱、网络、审批和敏感数据边界。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="recap animate-in">
+        <span class="recap-eyebrow">本模块小结</span>
+        <ul class="recap-list">
+          <li>卡住先查审批、当前目录和任务粒度。</li>
+          <li>diff 面板可能显示既有 Git 变更，不全是 Codex 上一轮改动。</li>
+          <li>反馈问题时带版本、日志路径和会话信息，定位更快。</li>
+          <li>日常用安全默认值，只有在明确环境里才放宽权限。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">检查一下：线程看起来卡住了怎么办？</h3>
+      <div class="quiz-container" id="quiz-m7">
+        <div class="scenario-block">
+          <div class="scenario-context"><span class="scenario-label">场景</span><p>Codex 很久没有继续输出，你不确定它是在运行还是停住。</p></div>
+          <div class="quiz-question-block" data-correct="b" data-explanation-right="对。先检查是否等待审批，再确认终端和当前目录，必要时缩小任务。" data-explanation-wrong="再想想：不要第一反应就放开所有权限或删除状态。">
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>立刻切到 full access。</span></button>
+              <button class="quiz-option" data-value="b" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>检查审批提示、终端状态和当前目录；必要时用更小 prompt 新开线程。</span></button>
+              <button class="quiz-option" data-value="c" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>忽略 diff，直接接受所有改动。</span></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-m7')">提交答案</button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-m7')">再试一次</button>
+      </div>
+    </div>
+  </div>
+</section>

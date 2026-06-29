@@ -1,0 +1,126 @@
+<section class="module" id="module-5">
+  <div class="module-content">
+    <div class="module-header">
+      <span class="module-number">05</span>
+      <h2 class="module-title">把 Codex 调成你的工作方式</h2>
+      <p class="module-subtitle">默认设置能启动，长期好用靠配置。把重复说三次的规则写进文件，让系统替你记住。</p>
+    </div>
+
+    <div class="objectives animate-in">
+      <span class="objectives-eyebrow">学完本模块，你将能够</span>
+      <ul class="objectives-list">
+        <li>区分 AGENTS.md、config.toml、rules 和 hooks 的用途</li>
+        <li>知道配置优先级如何影响最终行为</li>
+        <li>写出一个小而有效的项目 AGENTS.md</li>
+        <li>用配置控制模型、沙箱、审批和网络</li>
+      </ul>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">四层定制，各管一件事</h3>
+      <div class="file-tree">
+        <div class="ft-file"><span class="ft-name">AGENTS.md</span><span class="ft-desc">项目或个人的长期工作约定，比如怎么测试、怎么审查、什么不能碰。</span></div>
+        <div class="ft-file"><span class="ft-name">~/.codex/config.toml</span><span class="ft-desc">个人默认配置，比如模型、沙箱、审批、MCP 和 feature flags。</span></div>
+        <div class="ft-file"><span class="ft-name">.codex/config.toml</span><span class="ft-desc">可信项目里的局部配置，优先级高于用户配置。</span></div>
+        <div class="ft-file"><span class="ft-name">rules/ 与 hooks.json</span><span class="ft-desc">rules 控制命令审批；hooks 在生命周期事件里跑团队脚本。</span></div>
+      </div>
+      <div class="callout callout-accent">
+        <div class="callout-icon">!</div>
+        <div class="callout-content"><strong class="callout-title">小文件比大宣言更有效</strong><p><span class="term" data-definition="Codex 自动读取的项目说明文件，用来给 agent 持久规则和上下文。">AGENTS.md</span> 最好写真实会影响行为的规则。泛泛的“写高质量代码”通常没有用。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">配置优先级从近到远</h3>
+      <div class="step-cards">
+        <div class="step-card"><div class="step-num">1</div><div class="step-body"><strong>CLI flags 和 `--config`</strong><p>只影响这一次运行，优先级最高。</p></div></div>
+        <div class="step-card"><div class="step-num">2</div><div class="step-body"><strong>项目 `.codex/config.toml`</strong><p>从项目根目录到当前目录逐层加载，越近越优先。</p></div></div>
+        <div class="step-card"><div class="step-num">3</div><div class="step-body"><strong>Profile 和用户配置</strong><p>个人默认值放在 `~/.codex/config.toml`，profile 用来切换场景。</p></div></div>
+        <div class="step-card"><div class="step-num">4</div><div class="step-body"><strong>系统配置和内置默认</strong><p>组织约束可能通过系统或 managed config 限制用户配置。</p></div></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">一个入门配置长这样</h3>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">配置</span>
+          <pre><code><span class="code-line">model = "gpt-5.5"</span>
+<span class="code-line">approval_policy = "on-request"</span>
+<span class="code-line">sandbox_mode = "workspace-write"</span>
+<span class="code-line">web_search = "cached"</span>
+<span class="code-line"></span>
+<span class="code-line">[sandbox_workspace_write]</span>
+<span class="code-line">network_access = true</span></code></pre>
+        </div>
+        <div class="translation-english"><span class="translation-label">大白话</span>
+          <div class="translation-lines">
+            <p class="tl">`model` 设置默认模型。</p>
+            <p class="tl">`approval_policy` 控制何时停下来请求批准。</p>
+            <p class="tl">`sandbox_mode` 限制本地命令能碰到的文件范围。</p>
+            <p class="tl">`network_access` 只在你明确需要命令联网时开启。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">AGENTS.md 应该写给“下次的 Codex”</h3>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">示例</span>
+          <pre><code><span class="code-line"># AGENTS.md</span>
+<span class="code-line"></span>
+<span class="code-line">## Repository expectations</span>
+<span class="code-line">- Run `npm run lint` before opening a pull request.</span>
+<span class="code-line">- Document public utilities in `docs/` when you change behavior.</span></code></pre>
+        </div>
+        <div class="translation-english"><span class="translation-label">大白话</span>
+          <div class="translation-lines">
+            <p class="tl">标题告诉 Codex 这是仓库级规则。</p>
+            <p class="tl">第一条把验证动作变成默认习惯。</p>
+            <p class="tl">第二条把文档责任跟代码变更绑定。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">rules 和 hooks 负责机械约束</h3>
+      <div class="badge-list">
+        <div class="badge-item"><span class="badge-code">rules</span><span class="badge-desc">控制命令前缀是允许、提示还是禁止，适合审批策略。</span></div>
+        <div class="badge-item"><span class="badge-code">hooks</span><span class="badge-desc">在 SessionStart、PreToolUse、PostToolUse、Stop 等事件运行脚本。</span></div>
+        <div class="badge-item"><span class="badge-code">permissions</span><span class="badge-desc">更细粒度地定义文件系统和网络访问边界。</span></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="recap animate-in">
+        <span class="recap-eyebrow">本模块小结</span>
+        <ul class="recap-list">
+          <li>AGENTS.md 管工作约定，config.toml 管运行默认，rules/hooks 管机械边界。</li>
+          <li>越靠近当前任务的配置，优先级越高；可信项目配置才会加载。</li>
+          <li>AGENTS.md 要短、具体、可验证，优先沉淀重复反馈。</li>
+          <li>沙箱、审批和网络配置决定 Codex 能不能自主执行。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">检查一下：重复规则放哪里？</h3>
+      <div class="quiz-container" id="quiz-m5">
+        <div class="scenario-block">
+          <div class="scenario-context"><span class="scenario-label">场景</span><p>你每次都要提醒 Codex：“改 JS 文件后必须跑 npm test。”</p></div>
+          <div class="quiz-question-block" data-correct="a" data-explanation-right="对。这是项目持久工作约定，适合写进 AGENTS.md。" data-explanation-wrong="再想想：这是重复出现的 repo 规则，不是一次性 prompt。">
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>写进项目 `AGENTS.md`。</span></button>
+              <button class="quiz-option" data-value="b" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>每次都重新手打。</span></button>
+              <button class="quiz-option" data-value="c" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>放到 README 最底部，期待 Codex 自己发现。</span></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-m5')">提交答案</button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-m5')">再试一次</button>
+      </div>
+    </div>
+  </div>
+</section>

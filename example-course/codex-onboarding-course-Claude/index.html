@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Codex 上手实战课</title>
+
+  <!-- Fonts: Sora (display) · DM Sans (body) · JetBrains Mono (code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Per-course accent. Pick one palette; only these four lines change.
+         ember    #D9542E / #BF4322 / #FCEDE7 / #E68A6F   (default)
+         teal     #2C7C9C / #225F77 / #E6F1F5 / #5F9DB8
+         plum     #7C6BB0 / #5F5193 / #EEEAF6 / #A89AD0
+         pine     #2E8B57 / #226B41 / #E7F4EC / #6BB089
+         amber    #C9912F / #A8761F / #FBF1DC / #DFBE74     -->
+  <style>
+    :root {
+      --color-accent:       #D9542E;
+      --color-accent-hover: #BF4322;
+      --color-accent-light: #FCEDE7;
+      --color-accent-muted: #E68A6F;
+    }
+  </style>
+
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="progress-bar" id="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
+    <div class="nav-inner">
+      <span class="nav-title">Codex 上手实战课</span>
+      <div class="nav-dots" id="nav-dots" role="tablist">
+        <button class="nav-dot" data-target="module-1" data-tooltip="认识 Codex & 第一个任务" role="tab" aria-label="模块 1：认识 Codex & 第一个任务"></button>
+        <button class="nav-dot" data-target="module-2" data-tooltip="Codex 怎么思考" role="tab" aria-label="模块 2：Codex 怎么思考"></button>
+        <button class="nav-dot" data-target="module-3" data-tooltip="七个高频工作流" role="tab" aria-label="模块 3：七个高频工作流"></button>
+        <button class="nav-dot" data-target="module-4" data-tooltip="App/IDE/CLI/云端 怎么选" role="tab" aria-label="模块 4：App/IDE/CLI/云端 怎么选"></button>
+        <button class="nav-dot" data-target="module-5" data-tooltip="让 Codex 更懂你的项目" role="tab" aria-label="模块 5：让 Codex 更懂你的项目"></button>
+        <button class="nav-dot" data-target="module-6" data-tooltip="进阶能力与安全边界" role="tab" aria-label="模块 6：进阶能力与安全边界"></button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+<section class="module" id="module-1">
+  <div class="module-content">
+    <div class="module-header">
+      <span class="module-number">01</span>
+      <h2 class="module-title">认识 Codex，跑通你的第一个任务</h2>
+      <p class="module-subtitle">五分钟内：搞清楚 Codex 是什么，装好它，然后亲手发出第一条指令，看着它在你的项目里动手。</p>
+    </div>
+
+    <div class="objectives animate-in">
+      <span class="objectives-eyebrow">🎯 学完本模块，你将能够</span>
+      <ul class="objectives-list">
+        <li>用一句话说清 Codex 是什么、能替你做哪几类事</li>
+        <li>在 App 里完成安装、登录、选项目、发出第一条消息</li>
+        <li>看懂一条指令从你 → 模型 → 沙箱 → 回到你审阅的完整旅程</li>
+      </ul>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">Codex 到底是什么？</h3>
+      <p>Codex 是 OpenAI 出的<span class="term" data-definition="智能体（Agent）是一个会基于上下文自己推理、调用工具、并一步步完成任务的程序。你给目标，它决定怎么做，而不是你手把手敲每一步。">编码智能体</span>。你用大白话描述想做的事，它就替你读代码、改代码、跑命令。它不是聊天机器人，而更像一个会动手的实习同事。</p>
+      <div class="icon-rows">
+        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-1)">✍️</div><div><strong>编写代码</strong><p>描述你想构建的东西，它生成贴合你项目结构与约定的代码。</p></div></div>
+        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-2)">🔍</div><div><strong>读懂陌生代码库</strong><p>让它解释复杂或祖传代码，帮你更快搞清楚系统是怎么搭起来的。</p></div></div>
+        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-3)">🐛</div><div><strong>调试并修复</strong><p>出问题时帮你追踪失败点、定位根因、给出有针对性的补丁。</p></div></div>
+        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-4)">⚙️</div><div><strong>自动化重复活</strong><p>重构、测试、迁移这类机械工作交给它，你专注更高层的决策。</p></div></div>
+      </div>
+      <div class="callout callout-info animate-in">
+        <div class="callout-icon">💡</div>
+        <div class="callout-content"><strong class="callout-title">先建立一个心智图</strong><p>把 Codex 想成“会读会写会跑命令的同事”。它的能力强，但也正因为这样，你需要知道它在哪些边界内行动——这是第 2 模块的主题。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">四种入口，挑一个装上</h3>
+      <p>Codex 有四种用法，能力相通，区别只是“你在哪儿用它”。每个 ChatGPT 套餐都已包含 Codex，新手最推荐从桌面 <span class="term" data-definition="Codex App 是用于并行运行多个 Codex 线程的桌面应用，内置工作树、自动化和 Git 功能，支持 macOS 与 Windows。">App</span> 开始。</p>
+      <div class="pattern-cards">
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-1)"><div class="pattern-icon" style="background: var(--color-actor-1)">🖥️</div><h4 class="pattern-title">Codex App（推荐）</h4><p class="pattern-desc">桌面端图形界面，支持 macOS / Windows。最适合刚上手的人。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-2)"><div class="pattern-icon" style="background: var(--color-actor-2)">🧩</div><h4 class="pattern-title">IDE 扩展</h4><p class="pattern-desc">装进 VS Code、JetBrains、Cursor 等编辑器，边写边用。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-3)"><div class="pattern-icon" style="background: var(--color-actor-3)">⌨️</div><h4 class="pattern-title">CLI</h4><p class="pattern-desc">在终端里运行，适合脚本化、自动化和喜欢命令行的人。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-4)"><div class="pattern-icon" style="background: var(--color-actor-4)">☁️</div><h4 class="pattern-title">云端 / Web</h4><p class="pattern-desc">在浏览器里把任务委托到 OpenAI 托管环境远程跑。</p></div>
+      </div>
+      <p>第 4 模块会专门讲“什么场景该用哪一个”。现在先按官方四步走，把 App 跑起来。</p>
+      <div class="step-cards">
+        <div class="step-card animate-in"><div class="step-num">1</div><div class="step-body"><strong>下载并安装 Codex App</strong><p>选 macOS（Apple Silicon 或 Intel）或 Windows 版本。</p></div></div>
+        <div class="step-card animate-in"><div class="step-num">2</div><div class="step-body"><strong>打开并登录</strong><p>用 ChatGPT 账号或 OpenAI API key 登录。用 API key 登录时部分功能可能不可用。</p></div></div>
+        <div class="step-card animate-in"><div class="step-num">3</div><div class="step-body"><strong>选择项目</strong><p>选一个你想让 Codex 参与的<span class="term" data-definition="项目（Project）就是你选中、让 Codex 在其中工作的那个代码库或文件夹。">项目</span>文件夹。</p></div></div>
+        <div class="step-card animate-in"><div class="step-num">4</div><div class="step-body"><strong>发出第一条消息</strong><p>确认选中 <span class="term" data-definition="Local（本地模式）指 Codex 在你自己的电脑上工作，直接读写你机器上的文件。与之相对的是云端模式。">Local（本地模式）</span>，让它在你的机器上干活。</p></div></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">发出第一条消息：照着抄就行</h3>
+      <p>第一条指令不用复杂。下面三条都是官方建议的“首次任务”，左边是你输入的话，右边是它会做的事。</p>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">你输入</span><pre><code><span class="code-line">告诉我这个项目是做什么的</span>
+<span class="code-line"></span>
+<span class="code-line">在这个仓库里实现一个经典的 Snake 游戏</span>
+<span class="code-line"></span>
+<span class="code-line">以最小且高置信度的改动修复我代码库里的 bug</span></code></pre></div>
+        <div class="translation-english"><span class="translation-label">它会做什么</span><div class="translation-lines">
+          <p class="tl">扫一遍项目文件，用大白话给你总结这个项目的用途和结构。</p>
+          <p class="tl">从零生成一个能跑的小游戏，文件按你项目的约定放好。</p>
+          <p class="tl">先定位 bug，再给出尽量小、尽量稳的修复补丁，而不是大改一通。</p>
+        </div></div>
+      </div>
+      <div class="callout callout-accent animate-in">
+        <div class="callout-icon">🎯</div>
+        <div class="callout-content"><strong class="callout-title">动手试一下</strong><p>打开 App，选一个你熟悉的小项目，先发“<strong>告诉我这个项目是做什么的</strong>”。这一步零风险（它只读不写），却能立刻让你感受到它“真的读懂了你的代码”。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">按下回车后，背后发生了什么</h3>
+      <p>很多人第一次用会担心“它会不会乱改我电脑”。看一遍一条指令的完整旅程，你就明白它是怎么受控的。点“下一步”跟着走。</p>
+      <div class="flow-animation" data-steps='[
+        {"highlight":"flow-actor-1","label":"你用大白话写下一个任务，按回车"},
+        {"highlight":"flow-actor-1","label":"任务发给模型","packet":true,"from":"actor-1","to":"actor-2"},
+        {"highlight":"flow-actor-2","label":"模型思考：要读哪些文件、改哪里、跑什么命令"},
+        {"highlight":"flow-actor-2","label":"动作进入沙箱执行","packet":true,"from":"actor-2","to":"actor-3"},
+        {"highlight":"flow-actor-3","label":"沙箱内：读文件、改代码、跑常规命令，越界则停下来问你"},
+        {"highlight":"flow-actor-3","label":"把改动结果交还给你审阅","packet":true,"from":"actor-3","to":"actor-4"},
+        {"highlight":"flow-actor-4","label":"你查看 diff，满意就保留，不满意就回退或继续追问"}
+      ]'>
+        <div class="flow-actors">
+          <div class="flow-actor" id="flow-actor-1"><div class="flow-actor-icon">🧑</div><span>你</span></div>
+          <div class="flow-actor" id="flow-actor-2"><div class="flow-actor-icon">🧠</div><span>模型</span></div>
+          <div class="flow-actor" id="flow-actor-3"><div class="flow-actor-icon">📦</div><span>沙箱</span></div>
+          <div class="flow-actor" id="flow-actor-4"><div class="flow-actor-icon">👀</div><span>你审阅</span></div>
+        </div>
+        <div class="flow-packet" id="flow-packet"></div>
+        <div class="flow-step-label" id="flow-label">点“下一步”开始</div>
+        <div class="flow-controls"><button class="btn flow-next-btn">下一步</button><button class="btn flow-reset-btn">重来</button><span class="flow-progress"></span></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="recap animate-in">
+        <span class="recap-eyebrow">✅ 本模块小结</span>
+        <ul class="recap-list">
+          <li>Codex 是会读写代码、会跑命令的编码智能体，不是普通聊天机器人。</li>
+          <li>四种入口能力相通；新手从桌面 App + 本地模式起步最稳。</li>
+          <li>第一条指令选“只读”任务（如“解释这个项目”）最安全。</li>
+          <li>任何改动都会回到你这里审阅，满意才保留，不满意可回退。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">检验一下</h3>
+      <div class="quiz-container" id="quiz-m1">
+        <div class="scenario-block">
+          <div class="scenario-context"><span class="scenario-label">场景</span><p>你刚装好 Codex App，想用一个“零风险”的任务先熟悉它，又怕它乱动你的代码。第一条指令发什么最合适？</p></div>
+          <div class="quiz-question-block" data-correct="b"
+            data-explanation-right="对。让它“解释项目”只需要读文件、不写改动，是体验它能力的最安全方式，也能立刻验证它读懂了你的代码。"
+            data-explanation-wrong="再想想：第一次最好选只读、不改动你文件的任务，先建立信任，再让它动手改东西。">
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>“把整个项目重构成微服务架构”</span></button>
+              <button class="quiz-option" data-value="b" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>“告诉我这个项目是做什么的”</span></button>
+              <button class="quiz-option" data-value="c" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>“删掉所有没用的文件”</span></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-m1')">提交答案</button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-m1')">再试一次</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="module" id="module-2">
+  <div class="module-content">
+    <div class="module-header">
+      <span class="module-number">02</span>
+      <h2 class="module-title">Codex 是怎么思考的</h2>
+      <p class="module-subtitle">四个概念撑起整个心智模型：沙箱、审批、模型、上下文。理解它们，你就能预测 Codex 的行为，而不是被它的每一次提示吓一跳。</p>
+    </div>
+
+    <div class="objectives animate-in">
+      <span class="objectives-eyebrow">🎯 学完本模块，你将能够</span>
+      <ul class="objectives-list">
+        <li>用沙箱、审批、模型、上下文四个概念解释 Codex 的行为</li>
+        <li>区分三种沙箱模式和三种审批策略，知道各自适用场景</li>
+        <li>按需选择模型，并用 <code>-m</code> 临时切换</li>
+      </ul>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">沙箱：给它一个“游乐场”</h3>
+      <p><span class="term" data-definition="沙箱（Sandbox）是一道强制边界，限制 Codex 的命令能访问或修改哪些东西。即使它启动 git、包管理器或测试，这些命令也继承同样的边界。">沙箱</span>就像给小孩划定的游乐场围栏：里面随便玩、随便弄乱都没关系，但想翻出围栏，就得先喊大人。Codex 在 App、IDE、CLI 里跑本地命令时，默认都在这个受约束的环境里执行，而不是直接拥有你整台电脑的权限。</p>
+      <p>沙箱有三种常见模式，从严到松：</p>
+      <div class="badge-list">
+        <div class="badge-item animate-in"><code class="badge-code">read-only</code><span class="badge-desc">只能看文件，不能改、也不能擅自跑命令。最安全，适合“解释代码”。</span></div>
+        <div class="badge-item animate-in"><code class="badge-code">workspace-write</code><span class="badge-desc">能读、能在工作区内改、能跑常规本地命令。日常工作摩擦最低的默认值。</span></div>
+        <div class="badge-item animate-in"><code class="badge-code">danger-full-access</code><span class="badge-desc">完全不受沙箱限制。去掉了文件和网络边界，只在你确实需要时才用。</span></div>
+      </div>
+      <div class="callout callout-warning animate-in">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-content"><strong class="callout-title">别一上来就开“完全访问”</strong><p><code>danger-full-access</code> 顾名思义有风险。绝大多数日常工作用 <code>workspace-write</code> 就够了——它已经能改代码、跑测试，又不会让 Codex 碰到工作区以外的东西。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">审批：它什么时候会停下来问你</h3>
+      <p>沙箱定义“技术边界”，<span class="term" data-definition="审批策略（Approval policy）是一组规则，决定 Codex 在执行某个动作前，什么时候必须停下来征求你的同意。">审批策略</span>定义“什么时候停下来问你”。两者配合工作：边界内自动推进，要越界时回到审批流程。三种常见策略：</p>
+      <div class="badge-list">
+        <div class="badge-item animate-in"><code class="badge-code">untrusted</code><span class="badge-desc">只要命令不在可信集合里，就先问你。</span></div>
+        <div class="badge-item animate-in"><code class="badge-code">on-request</code><span class="badge-desc">默认在沙箱内干活，只有需要越界时才请求审批。日常推荐。</span></div>
+        <div class="badge-item animate-in"><code class="badge-code">never</code><span class="badge-desc">从不弹审批提示。适合自动化，但要谨慎搭配沙箱使用。</span></div>
+      </div>
+      <p>所谓“完全访问”，其实就是 <code>sandbox_mode = "danger-full-access"</code> 加上 <code>approval_policy = "never"</code> 的组合。而风险更低的本地自动化预设，是 <code>workspace-write</code> 搭配 <code>on-request</code>。</p>
+      <div class="callout callout-accent animate-in">
+        <div class="callout-icon">💡</div>
+        <div class="callout-content"><strong class="callout-title">为什么要有沙箱 + 审批？</strong><p>是为了减少“审批疲劳”。与其让你确认每一个低风险命令，不如让 Codex 在你已接受的边界内自由行动，只在真正要越界时才打断你。你信任的不只是它的意图，还有“它始终待在明确边界内”这件事。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">一次“回合”是怎么流动的</h3>
+      <p>把前面两个概念串起来看：一次 <span class="term" data-definition="Turn（回合）是线程中的一次交互，通常包含你的提示词、Codex 的响应和它执行的动作。">回合</span>里，任务先经过模型推理，再进入沙箱执行；只有撞到边界时，才会按审批策略停下来问你。跟着走一遍：</p>
+      <div class="flow-animation" data-steps='[
+        {"highlight":"flow-actor-1","label":"你发出一个任务（一个回合开始）"},
+        {"highlight":"flow-actor-2","label":"模型规划要做的动作","packet":true,"from":"actor-1","to":"actor-2"},
+        {"highlight":"flow-actor-3","label":"动作进入沙箱","packet":true,"from":"actor-2","to":"actor-3"},
+        {"highlight":"flow-actor-3","label":"在边界内：直接执行，不打扰你"},
+        {"highlight":"flow-actor-4","label":"要越界（装依赖 / 访问网络）：按审批策略停下来","packet":true,"from":"actor-3","to":"actor-4"},
+        {"highlight":"flow-actor-4","label":"你批准或拒绝；批准后它继续推进"}
+      ]'>
+        <div class="flow-actors">
+          <div class="flow-actor" id="flow-actor-1"><div class="flow-actor-icon">🧑</div><span>你</span></div>
+          <div class="flow-actor" id="flow-actor-2"><div class="flow-actor-icon">🧠</div><span>模型</span></div>
+          <div class="flow-actor" id="flow-actor-3"><div class="flow-actor-icon">📦</div><span>沙箱</span></div>
+          <div class="flow-actor" id="flow-actor-4"><div class="flow-actor-icon">✋</div><span>审批</span></div>
+        </div>
+        <div class="flow-packet" id="flow-packet"></div>
+        <div class="flow-step-label" id="flow-label">点“下一步”开始</div>
+        <div class="flow-controls"><button class="btn flow-next-btn">下一步</button><button class="btn flow-reset-btn">重来</button><span class="flow-progress"></span></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">模型：给它配多强的“大脑”</h3>
+      <p>同一个 Codex，背后可以换不同的 <span class="term" data-definition="模型（Model）是 Codex 用来推理和使用工具的 AI 大脑。不同模型在能力、速度、成本上各有取舍。">模型</span>。挑选原则很简单：默认从最强的 <code>gpt-5.5</code> 开始，追求速度和成本就降到 <code>gpt-5.4-mini</code>。</p>
+      <div class="pattern-cards">
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-1)"><div class="pattern-icon" style="background: var(--color-actor-1)">🚀</div><h4 class="pattern-title">gpt-5.5</h4><p class="pattern-desc">最新前沿模型，复杂编码与研究工作流的首选。拿不准就用它。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-2)"><div class="pattern-icon" style="background: var(--color-actor-2)">🏆</div><h4 class="pattern-title">gpt-5.4</h4><p class="pattern-desc">面向专业工作的旗舰模型，编码、推理、工具使用都很强。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-4)"><div class="pattern-icon" style="background: var(--color-actor-4)">⚡</div><h4 class="pattern-title">gpt-5.4-mini</h4><p class="pattern-desc">又快又省的小模型，适合轻量任务和子智能体。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-3)"><div class="pattern-icon" style="background: var(--color-actor-3)">✨</div><h4 class="pattern-title">gpt-5.3-codex-spark</h4><p class="pattern-desc">面向接近即时迭代的研究预览，向 ChatGPT Pro 用户开放。</p></div>
+      </div>
+      <p>切换模型只要一个参数。下面是在 CLI 里临时指定模型：</p>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">命令</span><pre><code><span class="code-line">codex -m gpt-5.5</span></code></pre></div>
+        <div class="translation-english"><span class="translation-label">大白话</span><div class="translation-lines">
+          <p class="tl"><code>codex</code> 启动 Codex；<code>-m</code> 是 “model” 的简写，后面跟你想用的模型名。这一条就是“这次用 gpt-5.5 来干活”。</p>
+        </div></div>
+      </div>
+      <div class="callout callout-info animate-in">
+        <div class="callout-icon">🧠</div>
+        <div class="callout-content"><strong class="callout-title">还有一个隐形概念：上下文</strong><p><span class="term" data-definition="上下文（Context）是 Codex 工作时能看到的信息：文件、之前的消息、工具输出和指令。它能装多少，受“上下文窗口”大小限制。">上下文</span>就是 Codex “当前记得的东西”。任务越长、附的文件越多，上下文就越满。第 3、5 模块会讲怎么主动喂对的上下文，让它少犯错。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="recap animate-in">
+        <span class="recap-eyebrow">✅ 本模块小结</span>
+        <ul class="recap-list">
+          <li>沙箱定义“能动什么”，审批定义“何时停下来问你”，两者配合工作。</li>
+          <li>日常推荐 <code>workspace-write</code> + <code>on-request</code>，别轻易开 full-access。</li>
+          <li>拿不准就用 <code>gpt-5.5</code>；求快、求省用 <code>gpt-5.4-mini</code>。</li>
+          <li>上下文是它“当前记得的东西”，喂对上下文能让它少猜、少错。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">检验一下</h3>
+      <div class="quiz-container" id="quiz-m2">
+        <div class="scenario-block">
+          <div class="scenario-context"><span class="scenario-label">场景</span><p>你让 Codex 在一个项目里改代码并跑测试，但<strong>不希望</strong>它去访问网络或动工作区以外的文件，同时希望它在边界内尽量自己干、少打断你。该用哪套组合？</p></div>
+          <div class="quiz-question-block" data-correct="b"
+            data-explanation-right="对。workspace-write 把它框在工作区内（能改能跑测试），on-request 让它在边界内自动推进、只有要越界时才问你——正是官方推荐的低风险本地自动化预设。"
+            data-explanation-wrong="再想想：你要的是‘能改能跑测试但不越界、且少打断’。full-access 去掉了边界，read-only 又不能改代码，都不符合。">
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>danger-full-access + never</span></button>
+              <button class="quiz-option" data-value="b" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>workspace-write + on-request</span></button>
+              <button class="quiz-option" data-value="c" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>read-only + untrusted</span></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-m2')">提交答案</button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-m2')">再试一次</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="module" id="module-3">
+  <div class="module-content">
+    <div class="module-header">
+      <span class="module-number">03</span>
+      <h2 class="module-title">日常高频工作流</h2>
+      <p class="module-subtitle">Codex 用得好不好，关键在于把它当成“有明确上下文、对‘完成’有清晰定义的队友”。这里是几套可以照抄的配方。</p>
+    </div>
+
+    <div class="objectives animate-in">
+      <span class="objectives-eyebrow">🎯 学完本模块，你将能够</span>
+      <ul class="objectives-list">
+        <li>套用解释代码、修 bug、本地审查、委派云端四套配方</li>
+        <li>写出带复现步骤和约束的高质量修 bug 提示词</li>
+        <li>用 <code>/review</code> 和 <code>@codex review</code> 触发代码审查</li>
+      </ul>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">配方一：让它解释一个代码库</h3>
+      <p>接手一个陌生服务、想搞懂请求是怎么流转的——这是 Codex 最省心的用法之一。在 IDE 里打开相关文件、选中你关心的代码，然后发：</p>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">提示词</span><pre><code><span class="code-line">解释请求是如何在当前选中的代码中流转的。</span>
+<span class="code-line"></span>
+<span class="code-line">请包括：</span>
+<span class="code-line">- 每个相关模块职责的简要总结</span>
+<span class="code-line">- 数据在哪里被校验、校验了什么</span>
+<span class="code-line">- 修改这里时需要注意的一两个“坑点”</span></code></pre></div>
+        <div class="translation-english"><span class="translation-label">为什么这么写</span><div class="translation-lines">
+          <p class="tl">先圈定范围（“当前选中的代码”），它就不会泛泛而谈。</p>
+          <p class="tl">用清单列出你要的东西，输出就结构化、好核对。</p>
+          <p class="tl">主动问“坑点”，等于提前拿到改动这块代码的风险提示。</p>
+        </div></div>
+      </div>
+      <div class="callout callout-info animate-in">
+        <div class="callout-icon">📎</div>
+        <div class="callout-content"><strong class="callout-title">上下文小知识</strong><p>IDE 扩展会<strong>自动</strong>把你当前打开的文件带入<span class="term" data-definition="上下文（Context）是 Codex 当前能看到的信息。给对上下文，它就少猜、少错。">上下文</span>。但在 CLI 里，你通常要显式提到路径，或用 <code>@</code> 和 <code>/mention</code> 把文件附上去。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">配方二：修一个 bug（看一次真实对话）</h3>
+      <p>修 bug 的关键不是描述得多漂亮，而是给它<strong>复现步骤</strong>和<strong>约束</strong>。下面这段“你 ↔ Codex”的对话，演示了一次理想的修 bug 节奏。点“下一条”往下看。</p>
+      <div class="chat-window animate-in" id="chat-m3">
+        <div class="chat-messages">
+          <div class="chat-message" data-msg="0" data-sender="you" style="display:none">
+            <div class="chat-avatar" style="background: var(--color-actor-1)">你</div>
+            <div class="chat-bubble"><span class="chat-sender" style="color: var(--color-actor-1)">你</span><p>Bug：设置页点 “Save” 有时显示 “Saved”，但其实没存进去。复现：启动应用 → 打开 /settings → 切换开关 → 点 Save → 刷新，开关又回去了。约束：别改 API 结构，做最小修复，能加回归测试更好。先复现再给补丁。</p></div>
+          </div>
+          <div class="chat-message" data-msg="1" data-sender="codex" style="display:none">
+            <div class="chat-avatar" style="background: var(--color-actor-3)">C</div>
+            <div class="chat-bubble"><span class="chat-sender" style="color: var(--color-actor-3)">Codex</span><p>已在本地按你的步骤复现。看起来是保存请求发出了，但状态在响应回来前就被覆盖了。我准备改 1 个文件，并加一个回归测试。</p></div>
+          </div>
+          <div class="chat-message" data-msg="2" data-sender="codex" style="display:none">
+            <div class="chat-avatar" style="background: var(--color-actor-3)">C</div>
+            <div class="chat-bubble"><span class="chat-sender" style="color: var(--color-actor-3)">Codex</span><p>补丁已就绪（未改 API 结构）。我重新跑了一遍复现步骤：刷新后开关保持住了。lint 与相关测试全部通过。</p></div>
+          </div>
+          <div class="chat-message" data-msg="3" data-sender="you" style="display:none">
+            <div class="chat-avatar" style="background: var(--color-actor-1)">你</div>
+            <div class="chat-bubble"><span class="chat-sender" style="color: var(--color-actor-1)">你</span><p>很好。再告诉我怎么在界面里手动验证一次。</p></div>
+          </div>
+        </div>
+        <div class="chat-typing" id="chat-m3-typing" style="display:none">
+          <div class="chat-avatar" id="chat-m3-typing-avatar">C</div>
+          <div class="chat-typing-dots"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>
+        </div>
+        <div class="chat-controls"><button class="btn chat-next-btn">下一条</button><button class="btn chat-all-btn">全部播放</button><button class="btn chat-reset-btn">重播</button><span class="chat-progress"></span></div>
+      </div>
+      <div class="callout callout-accent animate-in">
+        <div class="callout-icon">🔑</div>
+        <div class="callout-content"><strong class="callout-title">分工要点</strong><p><strong>你提供</strong>复现步骤和约束（这通常比高层描述更有用）；<strong>Codex 提供</strong>命令输出、它找到的调用点，以及修复后的验证。一句“先复现再修”，能让它别凭空猜。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">配方三：提交前先做一次本地代码审查</h3>
+      <p>想在 commit 或开 PR 之前，让“第二双眼睛”先看一遍？在 CLI 里启动 Codex，直接用斜杠命令：</p>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">CLI 里输入</span><pre><code><span class="code-line">/review</span>
+<span class="code-line"></span>
+<span class="code-line">/review 重点检查边界情况和安全问题</span></code></pre></div>
+        <div class="translation-english"><span class="translation-label">大白话</span><div class="translation-lines">
+          <p class="tl"><span class="term" data-definition="斜杠命令（Slash command）是以斜杠开头、用来控制或检查 Codex CLI 会话的命令，比如 /review、/model、/permissions。">斜杠命令</span> <code>/review</code> 让它审查你当前工作树里的改动。</p>
+          <p class="tl">后面可以追加关注点，把审查聚焦到你最担心的地方。改完再跑一次 <code>/review</code> 确认问题已解决。</p>
+        </div></div>
+      </div>
+      <p>如果你不想把分支拉到本地，也可以在 GitHub 的 PR 下评论 <code>@codex review</code> 触发评审（需先为仓库启用 Codex 的 Code review）。</p>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">配方四：把耗时的重构委派到云端</h3>
+      <p>思路是：<strong>本地谨慎规划</strong>（本地上下文更全、检查更快），<strong>云端并行实现</strong>（耗时的活外包出去）。试着照这个清单走一遍：</p>
+      <div class="step-cards">
+        <div class="step-card animate-in"><div class="step-num">1</div><div class="step-body"><strong>本地先出计划</strong><p>提交或 stash 当前工作，让 Codex 产出一份重构计划（有 <code>$plan</code> 技能可显式调用）。预期：它给出分阶段迁移方案。</p></div></div>
+        <div class="step-card animate-in"><div class="step-num">2</div><div class="step-body"><strong>和它一起改计划</strong><p>要求它“明确每个里程碑会动哪些文件、加入回滚策略”。预期：计划变得可执行、可回退。</p></div></div>
+        <div class="step-card animate-in"><div class="step-num">3</div><div class="step-body"><strong>切到云端执行</strong><p>点输入框下方的云图标、选你的<span class="term" data-definition="云端环境（Cloud environment）是用于 Codex 云端任务的容器配置，决定任务在什么样的远程环境里跑。">云端环境</span>，发“按计划实现 Milestone 1”。预期：它在云端新建线程并继承你的计划与改动。</p></div></div>
+        <div class="step-card animate-in"><div class="step-num">4</div><div class="step-body"><strong>审阅云端 diff</strong><p>直接在云端开 PR，或把改动拉回本地测试收尾。对后续里程碑重复。</p></div></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="recap animate-in">
+        <span class="recap-eyebrow">✅ 本模块小结</span>
+        <ul class="recap-list">
+          <li>把 Codex 当成“有明确上下文、对‘完成’有定义的队友”。</li>
+          <li>修 bug 时，复现步骤 + 约束比漂亮的描述更有用；让它先复现再给补丁。</li>
+          <li>IDE 自动带入当前文件；CLI 要用 <code>@</code> 或 <code>/mention</code> 主动附上。</li>
+          <li>本地规划 + 云端实现，是处理大重构的高效姿势。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">检验一下</h3>
+      <div class="quiz-container" id="quiz-m3">
+        <div class="scenario-block">
+          <div class="scenario-context"><span class="scenario-label">场景</span><p>同事说“保存按钮有时不生效”，你能在本地稳定复现。要让 Codex 高效地修，你的提示词里<strong>最该</strong>包含什么？</p></div>
+          <div class="quiz-question-block" data-correct="c"
+            data-explanation-right="对。复现步骤 + 约束（别改 API、做最小修复）是修 bug 时最有价值的输入；让它先复现再给补丁，能避免它凭空猜测。"
+            data-explanation-wrong="再想想：对修 bug 来说，‘怎么稳定复现’和‘有哪些约束’，比夸张的措辞或让它自由发挥更重要。">
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>“这个 bug 很严重，请尽快彻底修好它”</span></button>
+              <button class="quiz-option" data-value="b" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>“你看着办，怎么改都行”</span></button>
+              <button class="quiz-option" data-value="c" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>逐条复现步骤 + 约束（不改 API、最小修复），并要求先复现再给补丁</span></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-m3')">提交答案</button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-m3')">再试一次</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="module" id="module-4">
+  <div class="module-content">
+    <div class="module-header">
+      <span class="module-number">04</span>
+      <h2 class="module-title">App、IDE、CLI、云端，到底用哪个？</h2>
+      <p class="module-subtitle">四种入口共用同一个大脑，区别只在“你在哪儿用、怎么用”。选对入口，能省掉一大半折腾。</p>
+    </div>
+
+    <div class="objectives animate-in">
+      <span class="objectives-eyebrow">🎯 学完本模块，你将能够</span>
+      <ul class="objectives-list">
+        <li>说清 App / IDE / CLI / 云端 四种入口的定位差异</li>
+        <li>先判断本地 vs 云端，再挑具体入口</li>
+        <li>针对常见场景，快速选对该用哪一个</li>
+      </ul>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">四种入口一眼对照</h3>
+      <div class="icon-rows">
+        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-1)">🖥️</div><div><strong>Codex App（桌面端）</strong><p>图形界面，能并行跑多个<span class="term" data-definition="线程（Thread）是一个独立的 Codex 会话，包含提示词、模型输出和工具活动。App 可以同时开多个线程并行干活。">线程</span>，内置<span class="term" data-definition="工作树（Worktree）是同一个仓库的第二份 checkout，让 Codex 在隔离的分支里改动，不影响你正在编辑的代码。">工作树</span>、自动化和 Git。最适合新手和需要同时推进多件事的人。</p></div></div>
+        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-2)">🧩</div><div><strong>IDE 扩展</strong><p>装进 VS Code、JetBrains、Cursor、Windsurf。会自动把你当前打开的文件带入上下文，最适合“边写边改”的本地探索。</p></div></div>
+        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-3)">⌨️</div><div><strong>CLI（终端）</strong><p>在终端交互式或脚本化运行。喜欢命令行、想保留对话与 shell 记录、要做自动化的人首选。</p></div></div>
+        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-4)">☁️</div><div><strong>云端 / Web</strong><p>把任务委托到 OpenAI 托管环境远程跑，适合耗时、可并行、不需要你盯着的活。</p></div></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">最关键的一刀：本地 vs 云端</h3>
+      <p>在挑具体入口之前，先想清楚这一刀。它决定了“代码在谁的机器上跑”。</p>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">两种模式</span><pre><code><span class="code-line">Local   → 在你自己的电脑上工作</span>
+<span class="code-line">Cloud   → 在 OpenAI 托管环境远程工作</span></code></pre></div>
+        <div class="translation-english"><span class="translation-label">怎么选</span><div class="translation-lines">
+          <p class="tl"><span class="term" data-definition="Local（本地）指 Codex 在你自己的电脑上工作，直接读写本机文件。">本地</span>：要直接看到改动落在本机、要跑本地服务、要快速来回迭代——选它。</p>
+          <p class="tl"><span class="term" data-definition="Cloud（云端）指 Codex 在 OpenAI 托管环境中远程工作，适合并行、耗时的任务。">云端</span>：任务耗时、想并行跑好几个、不想占着本机——委派给它。</p>
+        </div></div>
+      </div>
+      <div class="callout callout-info animate-in">
+        <div class="callout-icon">🔁</div>
+        <div class="callout-content"><strong class="callout-title">两者可以接力</strong><p>常见的高效姿势是“本地规划、云端实现”：在 IDE 里把计划和上下文准备好，再切到云端并行跑实现——云端线程会继承你本地的计划和改动。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">按场景选：如果……就用……</h3>
+      <div class="pattern-cards">
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-2)"><div class="pattern-icon" style="background: var(--color-actor-2)">📖</div><h4 class="pattern-title">想读懂手头打开的代码</h4><p class="pattern-desc">→ <strong>IDE 扩展</strong>。它自动带入当前文件，选中即问。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-3)"><div class="pattern-icon" style="background: var(--color-actor-3)">🤖</div><h4 class="pattern-title">想写脚本 / 接 CI 自动化</h4><p class="pattern-desc">→ <strong>CLI</strong>。可非交互运行，便于嵌进流水线。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-1)"><div class="pattern-icon" style="background: var(--color-actor-1)">🗂️</div><h4 class="pattern-title">想同时推进好几件事</h4><p class="pattern-desc">→ <strong>App</strong>。并行线程 + 工作树，互不干扰。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-4)"><div class="pattern-icon" style="background: var(--color-actor-4)">⏳</div><h4 class="pattern-title">有个耗时大重构</h4><p class="pattern-desc">→ <strong>云端</strong>。委派出去并行跑，不占本机。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="recap animate-in">
+        <span class="recap-eyebrow">✅ 本模块小结</span>
+        <ul class="recap-list">
+          <li>四种入口共用一个大脑，区别只是“在哪用、怎么用”。</li>
+          <li>先做最关键的一刀：本地（看到改动落本机、快速迭代）vs 云端（耗时、可并行）。</li>
+          <li>边看边问→IDE；脚本自动化→CLI；并行多任务→App；大重构→云端。</li>
+          <li>本地规划与云端实现可以接力，云端会继承你本地的计划与改动。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">检验一下</h3>
+      <div class="quiz-container" id="quiz-m4">
+        <div class="scenario-block">
+          <div class="scenario-context"><span class="scenario-label">场景 A</span><p>你正在 VS Code 里读一段不熟的代码，想立刻问“这段是干嘛的”，还希望它自动知道你正在看哪个文件。</p></div>
+          <div class="quiz-question-block" data-correct="b"
+            data-explanation-right="对。IDE 扩展会自动把当前打开的文件带入上下文，最适合这种“选中即问”的本地探索。"
+            data-explanation-wrong="再想想：哪个入口会自动感知你当前打开的文件？那正是为‘边看边问’设计的。">
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>云端 / Web</span></button>
+              <button class="quiz-option" data-value="b" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>IDE 扩展</span></button>
+              <button class="quiz-option" data-value="c" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>纯 CLI 脚本</span></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+        <div class="scenario-block">
+          <div class="scenario-context"><span class="scenario-label">场景 B</span><p>你有一个预计要跑很久的大重构，希望它并行在远程跑，期间你照常用自己的电脑做别的事。</p></div>
+          <div class="quiz-question-block" data-correct="a"
+            data-explanation-right="对。耗时、可并行、不想占本机的任务，正是云端模式的主场。"
+            data-explanation-wrong="再想想：‘耗时 + 并行 + 不占本机’指向的是哪种模式？">
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>委派到云端</span></button>
+              <button class="quiz-option" data-value="b" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>本地 CLI 前台跑着等它</span></button>
+              <button class="quiz-option" data-value="c" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>只能在 IDE 里同步等</span></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-m4')">提交答案</button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-m4')">再试一次</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="module" id="module-5">
+  <div class="module-content">
+    <div class="module-header">
+      <span class="module-number">05</span>
+      <h2 class="module-title">让 Codex 更懂你的项目</h2>
+      <p class="module-subtitle">默认配置能用，但把你的约定写下来，Codex 每次都会从“已经懂规矩”的状态开始。两件法宝：config.toml 和 AGENTS.md。</p>
+    </div>
+
+    <div class="objectives animate-in">
+      <span class="objectives-eyebrow">🎯 学完本模块，你将能够</span>
+      <ul class="objectives-list">
+        <li>用 <code>config.toml</code> 固定默认模型和沙箱行为</li>
+        <li>用 <code>AGENTS.md</code> 把团队约定写成持久守则</li>
+        <li>理解 AGENTS.md 的分层覆盖，并验证它真的被读到</li>
+      </ul>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">config.toml：你的常驻设置菜单</h3>
+      <p><span class="term" data-definition="config.toml 是 Codex 的本地配置文件，CLI 和 IDE 扩展共用同一个。在里面写下的设置，每次启动都生效。">config.toml</span> 就像软件里的“设置”页：写一次，以后每次启动都按它来。最常改的就是默认模型——不想每次都加 <code>-m</code>，写进去即可。</p>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">config.toml</span><pre><code><span class="code-line">model = "gpt-5.5"</span></code></pre></div>
+        <div class="translation-english"><span class="translation-label">大白话</span><div class="translation-lines">
+          <p class="tl">设定默认模型为 gpt-5.5。不写这一行，Codex 会自动选推荐模型。这样你启动时就不必每次手动指定了。</p>
+        </div></div>
+      </div>
+      <div class="callout callout-info animate-in">
+        <div class="callout-icon">🎛️</div>
+        <div class="callout-content"><strong class="callout-title">沙箱默认值也写在这</strong><p>第 2 模块讲的 <code>sandbox_mode</code>、<code>approval_policy</code> 这些键，也都放在 config.toml 里。想让 Codex 每次都用同一种行为，就在这里固定下来。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">AGENTS.md：写给 Codex 的“工作守则”</h3>
+      <p>config.toml 管“设置”，<span class="term" data-definition="AGENTS.md 是仓库或用户级的指导文件，用来给 Codex 提供持久、可复用的工作约定。Codex 开始任何工作前都会先读它。">AGENTS.md</span> 管“约定”。它是一份纯文本守则，Codex 动手前必读。比如“改完 JS 就跑测试”“优先用 pnpm”这类规矩，写进去就不用每次叮嘱。先建一个全局版：</p>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">~/.codex/AGENTS.md</span><pre><code><span class="code-line"># ~/.codex/AGENTS.md</span>
+<span class="code-line"></span>
+<span class="code-line">## 工作约定</span>
+<span class="code-line">- 修改 JavaScript 文件后，始终运行 `npm test`。</span>
+<span class="code-line">- 安装依赖时优先使用 `pnpm`。</span>
+<span class="code-line">- 添加新的生产依赖前先征求确认。</span></code></pre></div>
+        <div class="translation-english"><span class="translation-label">大白话</span><div class="translation-lines">
+          <p class="tl">放在主目录 <code>~/.codex/</code> 下的这份是<strong>全局</strong>守则，每个仓库都会继承。</p>
+          <p class="tl">每条都是一个明确、可执行的约定。Codex 会在给建议或动手前先照着做。</p>
+          <p class="tl">“先征求确认”这类话，等于给它装了个软刹车。</p>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">分层覆盖：越靠近，越优先</h3>
+      <p>AGENTS.md 可以层层叠加。Codex 从仓库根目录一路读到你当前所在的目录，<strong>越靠近当前目录的规则越靠后、越优先</strong>——就像公司总章程之下，各团队还能有自己的细则。需要临时覆盖又不想删原文件时，用 <code>AGENTS.override.md</code>。</p>
+      <div class="file-tree animate-in">
+        <div class="ft-folder open"><span class="ft-name">your-repo/</span><span class="ft-desc">仓库根目录</span>
+          <div class="ft-children">
+            <div class="ft-file"><span class="ft-name">AGENTS.md</span><span class="ft-desc">仓库通用约定（如：开 PR 前跑 lint）</span></div>
+            <div class="ft-folder"><span class="ft-name">services/payments/</span><span class="ft-desc">支付服务目录</span>
+              <div class="ft-children">
+                <div class="ft-file"><span class="ft-name">AGENTS.override.md</span><span class="ft-desc">本目录专属规则，覆盖上层（如：用 make test-payments）</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="callout callout-warning animate-in">
+        <div class="callout-icon">📏</div>
+        <div class="callout-content"><strong class="callout-title">有个大小上限</strong><p>合并后的指令一旦达到 <code>project_doc_max_bytes</code>（默认 32 KiB）就不再加入更多文件。守则太长时，要么调大上限，要么把规则拆到更深的目录里。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">动手试一下：验证它真读到了</h3>
+      <p>设好之后，怎么确认 Codex 真的加载了你的守则？官方给了一条自检命令。照着做：</p>
+      <div class="step-cards">
+        <div class="step-card animate-in"><div class="step-num">1</div><div class="step-body"><strong>建好全局守则</strong><p>先 <code>mkdir -p ~/.codex</code>，再创建 <code>~/.codex/AGENTS.md</code> 写入你的偏好。</p></div></div>
+        <div class="step-card animate-in"><div class="step-num">2</div><div class="step-body"><strong>让它复述当前指令</strong><p>在任意目录运行下面这条，看它会不会引用你写的条目。</p></div></div>
+      </div>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">命令</span><pre><code><span class="code-line">codex --ask-for-approval never "Summarize the current instructions."</span></code></pre></div>
+        <div class="translation-english"><span class="translation-label">预期结果</span><div class="translation-lines">
+          <p class="tl"><code>--ask-for-approval never</code> 让它这次不弹审批、直接回答。</p>
+          <p class="tl">如果设置生效，它在给建议前会先<strong>引用</strong> <code>~/.codex/AGENTS.md</code> 里的条目——这就证明守则被读到了。</p>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="recap animate-in">
+        <span class="recap-eyebrow">✅ 本模块小结</span>
+        <ul class="recap-list">
+          <li><code>config.toml</code> 管“设置”，<code>AGENTS.md</code> 管“约定”。</li>
+          <li>AGENTS.md 越靠近当前目录越优先；用 <code>AGENTS.override.md</code> 做局部覆盖。</li>
+          <li>合并有 32 KiB 上限，超了就把规则拆到更深目录或调大上限。</li>
+          <li>用 “Summarize the current instructions” 让它复述，自检守则是否生效。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">检验一下</h3>
+      <div class="quiz-container" id="quiz-m5">
+        <div class="scenario-block">
+          <div class="scenario-context"><span class="scenario-label">场景</span><p>团队整体规矩是“开 PR 前跑 lint”，但 <code>services/payments/</code> 这个目录要求“用 make test-payments，而不是 npm test”。怎么让 Codex 在 payments 目录里走特殊规则，其它地方仍按通用规矩？</p></div>
+          <div class="quiz-question-block" data-correct="c"
+            data-explanation-right="对。根目录 AGENTS.md 放通用约定，payments 目录放 AGENTS.override.md 放特殊规则；越靠近当前目录的文件越优先，于是 payments 内自动走特殊规则。"
+            data-explanation-wrong="再想想：AGENTS.md 是分层叠加的，越靠近当前目录越优先。你不需要改全局，只需在那个子目录加一份覆盖文件。">
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>把所有规则都堆进根目录那一份 AGENTS.md</span></button>
+              <button class="quiz-option" data-value="b" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>每次进 payments 目录前手动改全局守则</span></button>
+              <button class="quiz-option" data-value="c" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>根目录放通用 AGENTS.md，payments 目录放 AGENTS.override.md 放特殊规则</span></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-m5')">提交答案</button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-m5')">再试一次</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="module" id="module-6">
+  <div class="module-content">
+    <div class="module-header">
+      <span class="module-number">06</span>
+      <h2 class="module-title">进阶能力与安全边界</h2>
+      <p class="module-subtitle">当基础工作流顺手了，这些能力让 Codex 接上更大的世界；而安全边界，让你放心地把更多事交给它。</p>
+    </div>
+
+    <div class="objectives animate-in">
+      <span class="objectives-eyebrow">🎯 学完本模块，你将能够</span>
+      <ul class="objectives-list">
+        <li>认识 MCP、子智能体、钩子、插件、自动化、技能六个扩展点</li>
+        <li>用规则做精细授权，而不是一刀切开放权限</li>
+        <li>按顺序排查常见故障，遇到卡顿能自救</li>
+      </ul>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">六个让 Codex 更强的扩展点</h3>
+      <p>不用全记住，先知道“有这么个东西、大概干嘛用”。需要时再回官方文档查细节。</p>
+      <div class="pattern-cards">
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-2)"><div class="pattern-icon" style="background: var(--color-actor-2)">🔌</div><h4 class="pattern-title">MCP</h4><p class="pattern-desc"><span class="term" data-definition="MCP（Model Context Protocol）是把 Codex 连接到外部工具和上下文的标准。通过它，Codex 能调用外部服务、读取外部数据。">把 Codex 接到外部工具</span>的标准协议，让它能用你的其它系统。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-3)"><div class="pattern-icon" style="background: var(--color-actor-3)">👥</div><h4 class="pattern-title">子智能体</h4><p class="pattern-desc"><span class="term" data-definition="子智能体（Subagent）是被派生出来、专门处理部分任务的子级智能体。可以并行干活再合并结果。">派生出来分担任务</span>的小助手，可并行处理后合并结果。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-1)"><div class="pattern-icon" style="background: var(--color-actor-1)">🪝</div><h4 class="pattern-title">钩子</h4><p class="pattern-desc"><span class="term" data-definition="钩子（Hook）是当 Codex 事件匹配时自动运行的处理器，比如工具使用、权限请求或回合停止时触发。">在特定事件触发时自动跑</span>的处理器，用来串自动化。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-4)"><div class="pattern-icon" style="background: var(--color-actor-4)">📦</div><h4 class="pattern-title">插件</h4><p class="pattern-desc"><span class="term" data-definition="插件（Plugin）是可安装的 bundle，用来分发技能、工具和集成。">可安装的能力包</span>，一次分发技能、工具和集成。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-5)"><div class="pattern-icon" style="background: var(--color-actor-5)">⏰</div><h4 class="pattern-title">自动化</h4><p class="pattern-desc"><span class="term" data-definition="自动化（Automation）是按计划或周期自动运行的 Codex 任务，可以报告发现或自行归档。">按计划自动跑</span>的任务，适合定期巡检类工作。</p></div>
+        <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-2)"><div class="pattern-icon" style="background: var(--color-actor-2)">🧰</div><h4 class="pattern-title">技能</h4><p class="pattern-desc"><span class="term" data-definition="技能（Skill）是包含指令、可选脚本或参考资料的可复用工作流包，让 Codex 按既定套路完成某类任务。">可复用的工作流包</span>，把一类任务的套路固化下来。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">精细授权：规则，而不是“一刀切放开”</h3>
+      <p>有时你只想为某一类命令开个口子，又不想把整体权限放大。这时用<span class="term" data-definition="规则（Rules）是允许（allow）、提示（prompt）或禁止（forbid）某些命令前缀及权限例外的策略。比直接扩大整体访问更安全。">规则</span>：针对具体命令前缀设 allow / prompt / forbid，比直接开“完全访问”精准得多。</p>
+      <div class="badge-list">
+        <div class="badge-item animate-in"><code class="badge-code">allow</code><span class="badge-desc">这个命令前缀直接放行，不再每次问。</span></div>
+        <div class="badge-item animate-in"><code class="badge-code">prompt</code><span class="badge-desc">遇到就停下来问你一下。</span></div>
+        <div class="badge-item animate-in"><code class="badge-code">forbid</code><span class="badge-desc">直接禁止，连问都不问。</span></div>
+      </div>
+      <p>如果需要它跨多个目录写文件，也优先用<span class="term" data-definition="可写根目录（Writable roots）是 Codex 被允许修改的目录范围。用它扩展可写位置，比整体去掉沙箱更安全。">可写根目录</span>来扩展可写范围，而不是干脆关掉沙箱。</p>
+      <div class="callout callout-accent animate-in">
+        <div class="callout-icon">🧭</div>
+        <div class="callout-content"><strong class="callout-title">一条总原则</strong><p>需要更宽或更窄的信任边界时，<strong>优先调默认的沙箱模式和审批策略</strong>；只有单点例外才用规则。能用精细授权解决的，就别动用“完全访问”。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">卡住了怎么办</h3>
+      <p>遇到问题时，按这个顺序排查，多数情况能自救：</p>
+      <div class="step-cards">
+        <div class="step-card animate-in"><div class="step-num">1</div><div class="step-body"><strong>它“没权限”做某事？</strong><p>多半是沙箱或审批拦住了。看看是不是该把模式调到 <code>workspace-write</code>，或为这条命令加一条 allow 规则。</p></div></div>
+        <div class="step-card animate-in"><div class="step-num">2</div><div class="step-body"><strong>它好像没读到你的守则？</strong><p>用 <code>codex --ask-for-approval never "Summarize the current instructions."</code> 让它复述；确认 AGENTS.md 不是空文件、且在对的目录。</p></div></div>
+        <div class="step-card animate-in"><div class="step-num">3</div><div class="step-body"><strong>守则像是旧的？</strong><p>在目标目录重启 Codex。它每次运行都会重建指令链，没有需要手动清的缓存。</p></div></div>
+        <div class="step-card animate-in"><div class="step-num">4</div><div class="step-body"><strong>本机沙箱报警（Linux/WSL）？</strong><p>多半缺 <code>bubblewrap</code>。按平台用包管理器装上即可，例如 <code>sudo apt install bubblewrap</code>。</p></div></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="recap animate-in">
+        <span class="recap-eyebrow">✅ 本模块小结</span>
+        <ul class="recap-list">
+          <li>六个扩展点让 Codex 接上更大的世界，先知道有什么、按需深入即可。</li>
+          <li>精细授权优先用规则 / 可写根目录，而不是动用 full-access。</li>
+          <li>卡住先查沙箱与审批、再查 AGENTS.md 是否读到、必要时在目标目录重启。</li>
+          <li>术语表 + 最佳实践指南，是你继续前进最好的入口。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">检验一下</h3>
+      <div class="quiz-container" id="quiz-m6">
+        <div class="scenario-block">
+          <div class="scenario-context"><span class="scenario-label">场景</span><p>你只想让 Codex 在不询问的情况下运行某一个特定命令前缀（比如你信任的构建命令），其它一切照旧。最稳妥的做法是？</p></div>
+          <div class="quiz-question-block" data-correct="b"
+            data-explanation-right="对。为那个命令前缀加一条 allow 规则，就能精准放行单点，而不必把整体权限放大到‘完全访问’。"
+            data-explanation-wrong="再想想：为‘某一个命令’开口子，应该用精细的规则（allow 某前缀），而不是去掉整个沙箱边界。">
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>切到 danger-full-access，一劳永逸</span></button>
+              <button class="quiz-option" data-value="b" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>给那个命令前缀加一条 allow 规则</span></button>
+              <button class="quiz-option" data-value="c" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>把审批策略全局设为 never</span></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-m6')">提交答案</button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-m6')">再试一次</button>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">你已经会了，接下来去哪</h3>
+      <p>回头看，你已经走完了一条完整的路：<strong>认识 Codex → 理解它怎么思考 → 跑通高频工作流 → 选对入口 → 把项目约定写下来 → 用上进阶能力和安全边界</strong>。</p>
+      <div class="icon-rows">
+        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-1)">📚</div><div><strong>遇到不认识的词</strong><p>官方<strong>术语表</strong>收录了 100+ 个 Codex 术语，按 App/CLI/IDE/云端 分门别类，是最好的速查入口。</p></div></div>
+        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-2)">⭐</div><div><strong>想用得更好</strong><p>读官方<strong>最佳实践</strong>指南，尤其是“难任务先做计划”这类经验。</p></div></div>
+        <div class="icon-row animate-in"><div class="icon-circle" style="background: var(--color-actor-3)">🔧</div><div><strong>要深入某个能力</strong><p>config.toml 参考、MCP、子智能体、自动化都有独立文档，按需深入即可。</p></div></div>
+      </div>
+      <div class="callout callout-info animate-in">
+        <div class="callout-icon">🚀</div>
+        <div class="callout-content"><strong class="callout-title">最后一句</strong><p>Codex 的价值不在于你记住了多少配置，而在于你敢把真实任务交给它、并知道它会在边界内行动。现在就去挑一个手头的真任务，试试看。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+</body>
+</html>

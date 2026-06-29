@@ -1,0 +1,114 @@
+<section class="module" id="module-1">
+  <div class="module-content">
+    <div class="module-header">
+      <span class="module-number">01</span>
+      <h2 class="module-title">先让 Codex 完成第一件事</h2>
+      <p class="module-subtitle">把 <span class="term" data-definition="OpenAI 面向软件开发的编码智能体，可以读代码、改文件、跑命令、解释错误并协助审查。">Codex</span> 当作一个会动手的开发搭档：先给它一个项目，再给它一个清楚的小任务。</p>
+    </div>
+
+    <div class="objectives animate-in">
+      <span class="objectives-eyebrow">学完本模块，你将能够</span>
+      <ul class="objectives-list">
+        <li>说清 Codex 适合处理哪些开发任务</li>
+        <li>选择一个入口完成第一次登录和项目选择</li>
+        <li>写出一条不会太空泛的第一条请求</li>
+        <li>知道为什么任务前后要看 Git 状态</li>
+      </ul>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">Codex 不是搜索框，是会进入车间的同事</h3>
+      <div class="pattern-cards">
+        <div class="pattern-card">
+          <div class="pattern-icon">✍</div>
+          <div class="pattern-title">写代码</div>
+          <p class="pattern-desc">描述你要构建的结果，让 Codex 按项目结构生成或修改代码。</p>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-icon">🔎</div>
+          <div class="pattern-title">理解代码库</div>
+          <p class="pattern-desc">让它读取陌生项目，解释架构、入口、风险点和运行方式。</p>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-icon">✓</div>
+          <div class="pattern-title">验证改动</div>
+          <p class="pattern-desc">让它运行测试、检查失败输出、定位根因，再收敛到最小修复。</p>
+        </div>
+      </div>
+      <div class="callout callout-accent">
+        <div class="callout-icon">!</div>
+        <div class="callout-content"><strong class="callout-title">第一个任务要小</strong><p>不要一上来让它“重构整个系统”。先让它解释项目、修一个明确 bug，或做一个可回滚的小功能。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">四个入口，入门优先用 App</h3>
+      <div class="step-cards">
+        <div class="step-card"><div class="step-num">1</div><div class="step-body"><strong>Codex App</strong><p>桌面端适合第一次使用：选项目、看 diff、开终端、审查结果都在一个界面。</p></div></div>
+        <div class="step-card"><div class="step-num">2</div><div class="step-body"><strong><span class="term" data-definition="Command Line Interface，命令行入口，适合终端用户直接在当前目录启动 Codex。">CLI</span></strong><p>适合你已经在终端里工作，想快速问项目、跑修复或做脚本化任务。</p></div></div>
+        <div class="step-card"><div class="step-num">3</div><div class="step-body"><strong><span class="term" data-definition="Integrated Development Environment，代码编辑器或集成开发环境，比如 VS Code、Cursor、Windsurf。">IDE</span> 扩展</strong><p>适合边看文件边让 Codex 修改选中代码、解释 TODO、补上下文。</p></div></div>
+        <div class="step-card"><div class="step-num">4</div><div class="step-body"><strong>Web / Cloud</strong><p>适合把较大的任务放到云端环境里跑，再回来审查分支和 pull request。</p></div></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">如果从终端开始，用这些官方安装路径</h3>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">命令</span>
+          <pre><code><span class="code-line">curl -fsSL https://chatgpt.com/codex/install.sh | sh</span>
+<span class="code-line">npm install -g @openai/codex</span>
+<span class="code-line">brew install --cask codex</span>
+<span class="code-line">codex</span></code></pre>
+        </div>
+        <div class="translation-english"><span class="translation-label">大白话</span>
+          <div class="translation-lines">
+            <p class="tl">第一行是 macOS / Linux 的独立安装器。</p>
+            <p class="tl">第二行通过 npm 全局安装，适合 Node.js 环境。</p>
+            <p class="tl">第三行通过 Homebrew 安装 macOS cask。</p>
+            <p class="tl">最后运行 `codex`，登录后让它在当前目录工作。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">第一次请求，用“目标 + 上下文 + 完成标准”</h3>
+      <div class="step-cards">
+        <div class="step-card"><div class="step-num">A</div><div class="step-body"><strong>选择项目</strong><p>在 App 里选一个 Git 项目，或在终端里进入项目目录后运行 `codex`。</p></div></div>
+        <div class="step-card"><div class="step-num">B</div><div class="step-body"><strong>发出小任务</strong><p>例如：“告诉我这个项目是做什么的，并列出最重要的 5 个目录。”</p></div></div>
+        <div class="step-card"><div class="step-num">C</div><div class="step-body"><strong>检查结果</strong><p>如果它改了文件，看 diff；如果它跑了命令，看输出；如果它没把握，让它解释假设。</p></div></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="recap animate-in">
+        <span class="recap-eyebrow">本模块小结</span>
+        <ul class="recap-list">
+          <li>Codex 的价值在于能进入项目上下文并执行开发动作。</li>
+          <li>第一次使用优先选 App；CLI、IDE、Web 后续按场景切换。</li>
+          <li>好请求要包含目标、上下文、约束和完成标准。</li>
+          <li>每次让 Codex 动文件前后，都要能用 Git 看清变化。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">检查一下：你的第一条任务应该怎么写？</h3>
+      <div class="quiz-container" id="quiz-m1">
+        <div class="scenario-block">
+          <div class="scenario-context"><span class="scenario-label">场景</span><p>你刚打开一个陌生仓库，想先理解它，而不是马上改代码。</p></div>
+          <div class="quiz-question-block" data-correct="b" data-explanation-right="对。它给了明确目标，并限制在理解阶段。" data-explanation-wrong="再想想：第一次任务最好先让 Codex 建立项目地图，而不是直接大改。">
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>“把这个项目优化一下。”</span></button>
+              <button class="quiz-option" data-value="b" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>“阅读这个仓库，解释它的用途、主要目录和启动命令，不要改文件。”</span></button>
+              <button class="quiz-option" data-value="c" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>“重构所有代码并提交。”</span></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-m1')">提交答案</button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-m1')">再试一次</button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Codex 上手实战课</title>
+
+  <!-- Fonts: Sora (display) · DM Sans (body) · JetBrains Mono (code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Per-course accent. Pick one palette; only these four lines change.
+         ember    #D9542E / #BF4322 / #FCEDE7 / #E68A6F   (default)
+         teal     #2C7C9C / #225F77 / #E6F1F5 / #5F9DB8
+         plum     #7C6BB0 / #5F5193 / #EEEAF6 / #A89AD0
+         pine     #2E8B57 / #226B41 / #E7F4EC / #6BB089
+         amber    #C9912F / #A8761F / #FBF1DC / #DFBE74     -->
+  <style>
+    :root {
+      --color-accent:       #D9542E;
+      --color-accent-hover: #BF4322;
+      --color-accent-light: #FCEDE7;
+      --color-accent-muted: #E68A6F;
+    }
+  </style>
+
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="progress-bar" id="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
+    <div class="nav-inner">
+      <span class="nav-title">Codex 上手实战课</span>
+      <div class="nav-dots" id="nav-dots" role="tablist">
+        <button class="nav-dot" data-target="module-1" data-tooltip="认识 Codex & 第一个任务" role="tab" aria-label="模块 1：认识 Codex & 第一个任务"></button>
+        <button class="nav-dot" data-target="module-2" data-tooltip="Codex 怎么思考" role="tab" aria-label="模块 2：Codex 怎么思考"></button>
+        <button class="nav-dot" data-target="module-3" data-tooltip="七个高频工作流" role="tab" aria-label="模块 3：七个高频工作流"></button>
+        <button class="nav-dot" data-target="module-4" data-tooltip="App/IDE/CLI/云端 怎么选" role="tab" aria-label="模块 4：App/IDE/CLI/云端 怎么选"></button>
+        <button class="nav-dot" data-target="module-5" data-tooltip="让 Codex 更懂你的项目" role="tab" aria-label="模块 5：让 Codex 更懂你的项目"></button>
+        <button class="nav-dot" data-target="module-6" data-tooltip="进阶能力与安全边界" role="tab" aria-label="模块 6：进阶能力与安全边界"></button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">

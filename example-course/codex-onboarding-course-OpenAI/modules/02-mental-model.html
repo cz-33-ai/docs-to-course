@@ -1,0 +1,111 @@
+<section class="module" id="module-2">
+  <div class="module-content">
+    <div class="module-header">
+      <span class="module-number">02</span>
+      <h2 class="module-title">理解 Codex 怎么行动</h2>
+      <p class="module-subtitle">把 Codex 想成带工具箱的实习工程师：它会读材料、拟计划、动手，但越过边界前要问你。</p>
+    </div>
+
+    <div class="objectives animate-in">
+      <span class="objectives-eyebrow">学完本模块，你将能够</span>
+      <ul class="objectives-list">
+        <li>解释 agent、上下文、沙箱和审批之间的关系</li>
+        <li>判断 Codex 为什么会停下来请求权限</li>
+        <li>用一个安全的本地权限组合启动 CLI</li>
+        <li>知道模型和 reasoning effort 影响什么</li>
+      </ul>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">一次请求会穿过这些层</h3>
+      <div class="flow-animation" data-steps='[
+        {"highlight":"flow-actor-1","label":"你给出目标、上下文和边界"},
+        {"highlight":"flow-actor-2","label":"Codex 读取项目和指令，形成计划","packet":true,"from":"1","to":"2"},
+        {"highlight":"flow-actor-3","label":"命令在沙箱边界内执行","packet":true,"from":"2","to":"3"},
+        {"highlight":"flow-actor-4","label":"越界动作进入审批","packet":true,"from":"3","to":"4"},
+        {"highlight":"flow-actor-5","label":"你审查 diff、日志和总结","packet":true,"from":"4","to":"5"}
+      ]'>
+        <div class="flow-actors">
+          <div class="flow-actor" id="flow-actor-1"><div class="flow-actor-icon">你</div><span>请求</span></div>
+          <div class="flow-actor" id="flow-actor-2"><div class="flow-actor-icon">C</div><span>Agent</span></div>
+          <div class="flow-actor" id="flow-actor-3"><div class="flow-actor-icon">□</div><span>沙箱</span></div>
+          <div class="flow-actor" id="flow-actor-4"><div class="flow-actor-icon">?</div><span>审批</span></div>
+          <div class="flow-actor" id="flow-actor-5"><div class="flow-actor-icon">Δ</div><span>审查</span></div>
+        </div>
+        <div class="flow-packet" id="flow-packet"></div>
+        <div class="flow-step-label" id="flow-label">点“下一步”开始</div>
+        <div class="flow-controls"><button class="btn flow-next-btn">下一步</button><button class="btn flow-reset-btn">重来</button><span class="flow-progress"></span></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">四个关键词决定它能做多少</h3>
+      <div class="icon-rows">
+        <div class="icon-row"><div class="icon-circle">A</div><div><strong><span class="term" data-definition="Agent 是会规划和调用工具的智能体，不只是生成一段回答。">Agent</span></strong><p>它可以读文件、调用工具、运行命令、整理结果。</p></div></div>
+        <div class="icon-row"><div class="icon-circle">S</div><div><strong><span class="term" data-definition="沙箱是系统给 Codex 的操作边界，限制它能读写哪些目录、能不能联网。">沙箱</span></strong><p>像安全工作台：允许在里面动手，出了边界就要停。</p></div></div>
+        <div class="icon-row"><div class="icon-circle">P</div><div><strong><span class="term" data-definition="审批策略决定 Codex 什么时候必须请求你允许，例如联网、写工作区外文件或执行高风险命令。">审批</span></strong><p>它不是礼貌问题，是动作是否能执行的问题。</p></div></div>
+        <div class="icon-row"><div class="icon-circle">M</div><div><strong><span class="term" data-definition="模型决定能力基线；reasoning effort 决定模型在复杂任务上花多少推理预算。">模型</span></strong><p>复杂调试、审查和跨文件改动通常需要更强模型或更高推理强度。</p></div></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">安全的本地启动组合</h3>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">命令</span>
+          <pre><code><span class="code-line">codex --sandbox workspace-write --ask-for-approval on-request</span></code></pre>
+        </div>
+        <div class="translation-english"><span class="translation-label">大白话</span>
+          <div class="translation-lines">
+            <p class="tl">`workspace-write`：允许 Codex 在当前工作区内读写。</p>
+            <p class="tl">`on-request`：越过边界、联网或做敏感动作时请求批准。</p>
+            <p class="tl">这是入门阶段最稳的“能干活，但不乱跑”组合。</p>
+          </div>
+        </div>
+      </div>
+      <div class="callout callout-warning">
+        <div class="callout-icon">!</div>
+        <div class="callout-content"><strong class="callout-title">不要把 full access 当默认</strong><p>`danger-full-access` 适合隔离环境或你明确知道风险的自动化，不适合新手日常启动。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">模型选择影响“慢但稳”还是“快但轻”</h3>
+      <div class="badge-list">
+        <div class="badge-item"><span class="badge-code">gpt-5.5</span><span class="badge-desc">官方建议作为多数 Codex 任务的起点，适合复杂 coding、工具使用和研究。</span></div>
+        <div class="badge-item"><span class="badge-code">gpt-5.4-mini</span><span class="badge-desc">适合轻量、快速、并行的扫描或子任务。</span></div>
+        <div class="badge-item"><span class="badge-code">low / medium / high</span><span class="badge-desc">reasoning effort 越高，越适合复杂推理，但速度和用量成本更高。</span></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="recap animate-in">
+        <span class="recap-eyebrow">本模块小结</span>
+        <ul class="recap-list">
+          <li>Codex 是能调用工具的 agent，不只是回答问题的聊天框。</li>
+          <li>沙箱定义技术边界，审批策略定义什么时候停下来问你。</li>
+          <li>`workspace-write + on-request` 是入门阶段的稳妥本地组合。</li>
+          <li>模型和 reasoning effort 要按任务难度调整。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">检查一下：它为什么会问你？</h3>
+      <div class="quiz-container" id="quiz-m2">
+        <div class="scenario-block">
+          <div class="scenario-context"><span class="scenario-label">场景</span><p>你让 Codex 安装一个依赖。它停下来请求联网批准。</p></div>
+          <div class="quiz-question-block" data-correct="c" data-explanation-right="对。默认本地沙箱通常关闭命令网络访问，联网要走审批。" data-explanation-wrong="再想想：这通常不是 Codex 卡住，而是权限边界在起作用。">
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>因为 Codex 不能运行任何命令。</span></button>
+              <button class="quiz-option" data-value="b" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>因为模型不知道 npm 是什么。</span></button>
+              <button class="quiz-option" data-value="c" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>因为命令需要网络，超出了当前沙箱默认边界。</span></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-m2')">提交答案</button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-m2')">再试一次</button>
+      </div>
+    </div>
+  </div>
+</section>

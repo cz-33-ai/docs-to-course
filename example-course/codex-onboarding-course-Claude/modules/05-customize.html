@@ -1,0 +1,121 @@
+<section class="module" id="module-5">
+  <div class="module-content">
+    <div class="module-header">
+      <span class="module-number">05</span>
+      <h2 class="module-title">让 Codex 更懂你的项目</h2>
+      <p class="module-subtitle">默认配置能用，但把你的约定写下来，Codex 每次都会从“已经懂规矩”的状态开始。两件法宝：config.toml 和 AGENTS.md。</p>
+    </div>
+
+    <div class="objectives animate-in">
+      <span class="objectives-eyebrow">🎯 学完本模块，你将能够</span>
+      <ul class="objectives-list">
+        <li>用 <code>config.toml</code> 固定默认模型和沙箱行为</li>
+        <li>用 <code>AGENTS.md</code> 把团队约定写成持久守则</li>
+        <li>理解 AGENTS.md 的分层覆盖，并验证它真的被读到</li>
+      </ul>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">config.toml：你的常驻设置菜单</h3>
+      <p><span class="term" data-definition="config.toml 是 Codex 的本地配置文件，CLI 和 IDE 扩展共用同一个。在里面写下的设置，每次启动都生效。">config.toml</span> 就像软件里的“设置”页：写一次，以后每次启动都按它来。最常改的就是默认模型——不想每次都加 <code>-m</code>，写进去即可。</p>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">config.toml</span><pre><code><span class="code-line">model = "gpt-5.5"</span></code></pre></div>
+        <div class="translation-english"><span class="translation-label">大白话</span><div class="translation-lines">
+          <p class="tl">设定默认模型为 gpt-5.5。不写这一行，Codex 会自动选推荐模型。这样你启动时就不必每次手动指定了。</p>
+        </div></div>
+      </div>
+      <div class="callout callout-info animate-in">
+        <div class="callout-icon">🎛️</div>
+        <div class="callout-content"><strong class="callout-title">沙箱默认值也写在这</strong><p>第 2 模块讲的 <code>sandbox_mode</code>、<code>approval_policy</code> 这些键，也都放在 config.toml 里。想让 Codex 每次都用同一种行为，就在这里固定下来。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">AGENTS.md：写给 Codex 的“工作守则”</h3>
+      <p>config.toml 管“设置”，<span class="term" data-definition="AGENTS.md 是仓库或用户级的指导文件，用来给 Codex 提供持久、可复用的工作约定。Codex 开始任何工作前都会先读它。">AGENTS.md</span> 管“约定”。它是一份纯文本守则，Codex 动手前必读。比如“改完 JS 就跑测试”“优先用 pnpm”这类规矩，写进去就不用每次叮嘱。先建一个全局版：</p>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">~/.codex/AGENTS.md</span><pre><code><span class="code-line"># ~/.codex/AGENTS.md</span>
+<span class="code-line"></span>
+<span class="code-line">## 工作约定</span>
+<span class="code-line">- 修改 JavaScript 文件后，始终运行 `npm test`。</span>
+<span class="code-line">- 安装依赖时优先使用 `pnpm`。</span>
+<span class="code-line">- 添加新的生产依赖前先征求确认。</span></code></pre></div>
+        <div class="translation-english"><span class="translation-label">大白话</span><div class="translation-lines">
+          <p class="tl">放在主目录 <code>~/.codex/</code> 下的这份是<strong>全局</strong>守则，每个仓库都会继承。</p>
+          <p class="tl">每条都是一个明确、可执行的约定。Codex 会在给建议或动手前先照着做。</p>
+          <p class="tl">“先征求确认”这类话，等于给它装了个软刹车。</p>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">分层覆盖：越靠近，越优先</h3>
+      <p>AGENTS.md 可以层层叠加。Codex 从仓库根目录一路读到你当前所在的目录，<strong>越靠近当前目录的规则越靠后、越优先</strong>——就像公司总章程之下，各团队还能有自己的细则。需要临时覆盖又不想删原文件时，用 <code>AGENTS.override.md</code>。</p>
+      <div class="file-tree animate-in">
+        <div class="ft-folder open"><span class="ft-name">your-repo/</span><span class="ft-desc">仓库根目录</span>
+          <div class="ft-children">
+            <div class="ft-file"><span class="ft-name">AGENTS.md</span><span class="ft-desc">仓库通用约定（如：开 PR 前跑 lint）</span></div>
+            <div class="ft-folder"><span class="ft-name">services/payments/</span><span class="ft-desc">支付服务目录</span>
+              <div class="ft-children">
+                <div class="ft-file"><span class="ft-name">AGENTS.override.md</span><span class="ft-desc">本目录专属规则，覆盖上层（如：用 make test-payments）</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="callout callout-warning animate-in">
+        <div class="callout-icon">📏</div>
+        <div class="callout-content"><strong class="callout-title">有个大小上限</strong><p>合并后的指令一旦达到 <code>project_doc_max_bytes</code>（默认 32 KiB）就不再加入更多文件。守则太长时，要么调大上限，要么把规则拆到更深的目录里。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">动手试一下：验证它真读到了</h3>
+      <p>设好之后，怎么确认 Codex 真的加载了你的守则？官方给了一条自检命令。照着做：</p>
+      <div class="step-cards">
+        <div class="step-card animate-in"><div class="step-num">1</div><div class="step-body"><strong>建好全局守则</strong><p>先 <code>mkdir -p ~/.codex</code>，再创建 <code>~/.codex/AGENTS.md</code> 写入你的偏好。</p></div></div>
+        <div class="step-card animate-in"><div class="step-num">2</div><div class="step-body"><strong>让它复述当前指令</strong><p>在任意目录运行下面这条，看它会不会引用你写的条目。</p></div></div>
+      </div>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">命令</span><pre><code><span class="code-line">codex --ask-for-approval never "Summarize the current instructions."</span></code></pre></div>
+        <div class="translation-english"><span class="translation-label">预期结果</span><div class="translation-lines">
+          <p class="tl"><code>--ask-for-approval never</code> 让它这次不弹审批、直接回答。</p>
+          <p class="tl">如果设置生效，它在给建议前会先<strong>引用</strong> <code>~/.codex/AGENTS.md</code> 里的条目——这就证明守则被读到了。</p>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="recap animate-in">
+        <span class="recap-eyebrow">✅ 本模块小结</span>
+        <ul class="recap-list">
+          <li><code>config.toml</code> 管“设置”，<code>AGENTS.md</code> 管“约定”。</li>
+          <li>AGENTS.md 越靠近当前目录越优先；用 <code>AGENTS.override.md</code> 做局部覆盖。</li>
+          <li>合并有 32 KiB 上限，超了就把规则拆到更深目录或调大上限。</li>
+          <li>用 “Summarize the current instructions” 让它复述，自检守则是否生效。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">检验一下</h3>
+      <div class="quiz-container" id="quiz-m5">
+        <div class="scenario-block">
+          <div class="scenario-context"><span class="scenario-label">场景</span><p>团队整体规矩是“开 PR 前跑 lint”，但 <code>services/payments/</code> 这个目录要求“用 make test-payments，而不是 npm test”。怎么让 Codex 在 payments 目录里走特殊规则，其它地方仍按通用规矩？</p></div>
+          <div class="quiz-question-block" data-correct="c"
+            data-explanation-right="对。根目录 AGENTS.md 放通用约定，payments 目录放 AGENTS.override.md 放特殊规则；越靠近当前目录的文件越优先，于是 payments 内自动走特殊规则。"
+            data-explanation-wrong="再想想：AGENTS.md 是分层叠加的，越靠近当前目录越优先。你不需要改全局，只需在那个子目录加一份覆盖文件。">
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>把所有规则都堆进根目录那一份 AGENTS.md</span></button>
+              <button class="quiz-option" data-value="b" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>每次进 payments 目录前手动改全局守则</span></button>
+              <button class="quiz-option" data-value="c" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>根目录放通用 AGENTS.md，payments 目录放 AGENTS.override.md 放特殊规则</span></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-m5')">提交答案</button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-m5')">再试一次</button>
+      </div>
+    </div>
+  </div>
+</section>

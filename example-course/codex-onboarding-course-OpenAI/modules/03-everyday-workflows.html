@@ -1,0 +1,122 @@
+<section class="module" id="module-3">
+  <div class="module-content">
+    <div class="module-header">
+      <span class="module-number">03</span>
+      <h2 class="module-title">把 Codex 放进日常开发</h2>
+      <p class="module-subtitle">日常使用的关键不是“让它写更多”，而是让它按你的工程闭环工作：理解、修改、验证、审查。</p>
+    </div>
+
+    <div class="objectives animate-in">
+      <span class="objectives-eyebrow">学完本模块，你将能够</span>
+      <ul class="objectives-list">
+        <li>把模糊请求改成可执行任务</li>
+        <li>用 Codex 理解代码库、修 bug、写测试和审查 diff</li>
+        <li>在对话中追加上下文，而不是重开所有工作</li>
+        <li>让 Codex 主动验证结果</li>
+      </ul>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">好任务像工单，不像愿望</h3>
+      <div class="pattern-cards">
+        <div class="pattern-card"><div class="pattern-icon">G</div><div class="pattern-title">Goal</div><p class="pattern-desc">你希望最后发生什么变化。</p></div>
+        <div class="pattern-card"><div class="pattern-icon">C</div><div class="pattern-title">Context</div><p class="pattern-desc">相关文件、错误、截图、日志或业务规则。</p></div>
+        <div class="pattern-card"><div class="pattern-icon">R</div><div class="pattern-title">Rules</div><p class="pattern-desc">不能做什么、要遵守什么风格、风险在哪里。</p></div>
+        <div class="pattern-card"><div class="pattern-icon">D</div><div class="pattern-title">Done</div><p class="pattern-desc">测试通过、bug 不复现、文档更新或 diff 可审查。</p></div>
+      </div>
+      <div class="callout callout-accent">
+        <div class="callout-icon">!</div>
+        <div class="callout-content"><strong class="callout-title">Done when 是质量阀门</strong><p>如果你没说完成标准，Codex 只能猜什么时候该停。把验证命令写进请求，结果会稳很多。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">一条入门请求可以很短，但要有边界</h3>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">命令</span>
+          <pre><code><span class="code-line">codex "Explain this codebase to me"</span>
+<span class="code-line">codex exec "fix the CI failure"</span>
+<span class="code-line">codex exec resume --last "Fix the race conditions you found"</span></code></pre>
+        </div>
+        <div class="translation-english"><span class="translation-label">大白话</span>
+          <div class="translation-lines">
+            <p class="tl">第一行启动一次交互式解释，适合理解陌生项目。</p>
+            <p class="tl">第二行用非交互模式跑一个明确任务，适合脚本或自动化。</p>
+            <p class="tl">第三行继续上一次非交互会话，让 Codex 接着已有上下文做修复。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">真实对话长这样</h3>
+      <div class="chat-window animate-in" id="chat-m3">
+        <div class="chat-messages">
+          <div class="chat-message" data-msg="0" data-sender="you" style="display:none">
+            <div class="chat-avatar" style="background: var(--color-actor-1)">你</div>
+            <div class="chat-bubble"><span class="chat-sender" style="color: var(--color-actor-1)">你</span><p>阅读这个仓库，找出登录失败最可能的路径。先不要改文件。</p></div>
+          </div>
+          <div class="chat-message" data-msg="1" data-sender="codex" style="display:none">
+            <div class="chat-avatar" style="background: var(--color-actor-2)">C</div>
+            <div class="chat-bubble"><span class="chat-sender" style="color: var(--color-actor-2)">Codex</span><p>我会先看路由、认证中间件和相关测试。找到入口后给你一个修改计划。</p></div>
+          </div>
+          <div class="chat-message" data-msg="2" data-sender="you" style="display:none">
+            <div class="chat-avatar" style="background: var(--color-actor-1)">你</div>
+            <div class="chat-bubble"><span class="chat-sender" style="color: var(--color-actor-1)">你</span><p>约束：不要动数据库 schema。完成后运行登录相关测试。</p></div>
+          </div>
+          <div class="chat-message" data-msg="3" data-sender="codex" style="display:none">
+            <div class="chat-avatar" style="background: var(--color-actor-2)">C</div>
+            <div class="chat-bubble"><span class="chat-sender" style="color: var(--color-actor-2)">Codex</span><p>收到。我会只改认证路径代码，并把测试输出和 diff 摘要一起给你审查。</p></div>
+          </div>
+        </div>
+        <div class="chat-typing" id="chat-m3-typing" style="display:none">
+          <div class="chat-avatar">C</div>
+          <div class="chat-typing-dots"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>
+        </div>
+        <div class="chat-controls"><button class="btn chat-next-btn">下一条</button><button class="btn chat-all-btn">全部播放</button><button class="btn chat-reset-btn">重播</button><span class="chat-progress"></span></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">五个高频工作流</h3>
+      <div class="step-cards">
+        <div class="step-card"><div class="step-num">1</div><div class="step-body"><strong>理解项目</strong><p>让 Codex 输出目录地图、运行入口、关键依赖和风险点。</p></div></div>
+        <div class="step-card"><div class="step-num">2</div><div class="step-body"><strong>实现小功能</strong><p>给目标、文件线索、验收标准，让它先计划再改。</p></div></div>
+        <div class="step-card"><div class="step-num">3</div><div class="step-body"><strong>修 bug</strong><p>贴错误、复现步骤和期望行为，让它追根因，不要只压错误。</p></div></div>
+        <div class="step-card"><div class="step-num">4</div><div class="step-body"><strong>补测试</strong><p>让它先说明应该覆盖什么，再写最小测试并运行。</p></div></div>
+        <div class="step-card"><div class="step-num">5</div><div class="step-body"><strong>审查改动</strong><p>用 `/review` 或 diff 面板，让 Codex 优先找 P0/P1 风险。</p></div></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="recap animate-in">
+        <span class="recap-eyebrow">本模块小结</span>
+        <ul class="recap-list">
+          <li>好任务要像工单：目标、上下文、约束、完成标准齐全。</li>
+          <li>Codex 适合接入理解、实现、调试、测试和审查闭环。</li>
+          <li>继续同一线程能保留上下文，比反复重讲更稳。</li>
+          <li>让 Codex 主动运行验证命令，别只看它说“完成”。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">检查一下：哪条更像可执行任务？</h3>
+      <div class="quiz-container" id="quiz-m3">
+        <div class="scenario-block">
+          <div class="scenario-context"><span class="scenario-label">场景</span><p>CI 上有一个测试失败，你希望 Codex 修复它。</p></div>
+          <div class="quiz-question-block" data-correct="a" data-explanation-right="对。它给了目标、约束和验证方式。" data-explanation-wrong="再想想：越是失败类任务，越要写清复现和完成标准。">
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>“复现 CI 失败，找根因，做最小修复。不要重构无关文件，最后运行失败的测试。”</span></button>
+              <button class="quiz-option" data-value="b" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>“帮我看看。”</span></button>
+              <button class="quiz-option" data-value="c" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>“把测试都删掉，确保 CI 过。”</span></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-m3')">提交答案</button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-m3')">再试一次</button>
+      </div>
+    </div>
+  </div>
+</section>

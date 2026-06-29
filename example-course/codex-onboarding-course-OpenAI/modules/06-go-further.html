@@ -1,0 +1,120 @@
+<section class="module" id="module-6">
+  <div class="module-content">
+    <div class="module-header">
+      <span class="module-number">06</span>
+      <h2 class="module-title">从会用到会扩展</h2>
+      <p class="module-subtitle">当一个流程重复出现，就不要靠记忆。用 <span class="term" data-definition="Skill 是可复用工作流包，通常包含 SKILL.md、参考资料和可选脚本。">skills</span>、<span class="term" data-definition="Model Context Protocol，用来把外部工具、资源和动作接入 Codex。">MCP</span>、插件和自动化，把 Codex 变成你的工作系统。</p>
+    </div>
+
+    <div class="objectives animate-in">
+      <span class="objectives-eyebrow">学完本模块，你将能够</span>
+      <ul class="objectives-list">
+        <li>判断什么时候用 skill、plugin、MCP、hook 或 automation</li>
+        <li>连接一个 MCP server 的基本方式</li>
+        <li>知道子智能体适合什么任务</li>
+        <li>识别什么时候该用 SDK、GitHub Action 或非交互模式</li>
+      </ul>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">扩展能力地图</h3>
+      <div class="pattern-cards">
+        <div class="pattern-card"><div class="pattern-icon">S</div><div class="pattern-title">Skill</div><p class="pattern-desc">把一套步骤和参考资料包装成可复用工作流。</p></div>
+        <div class="pattern-card"><div class="pattern-icon">P</div><div class="pattern-title">Plugin</div><p class="pattern-desc">把 skills、apps、MCP servers 打包成可安装分发单元。</p></div>
+        <div class="pattern-card"><div class="pattern-icon">M</div><div class="pattern-title">MCP</div><p class="pattern-desc">让 Codex 连接外部系统，比如文档、GitHub、Figma、Sentry。</p></div>
+        <div class="pattern-card"><div class="pattern-icon">A</div><div class="pattern-title">Automation</div><p class="pattern-desc">让稳定任务按计划运行，或让同一线程定期醒来继续检查。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">先从 MCP 开始连外部工具</h3>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">命令 / 配置</span>
+          <pre><code><span class="code-line">codex mcp add context7 -- npx -y @upstash/context7-mcp</span>
+<span class="code-line"></span>
+<span class="code-line">[mcp_servers.context7]</span>
+<span class="code-line">command = "npx"</span>
+<span class="code-line">args = ["-y", "@upstash/context7-mcp"]</span></code></pre>
+        </div>
+        <div class="translation-english"><span class="translation-label">大白话</span>
+          <div class="translation-lines">
+            <p class="tl">第一行用 CLI 添加一个文档 MCP server。</p>
+            <p class="tl">下面的 TOML 是等价配置，会写在 `config.toml` 的 MCP 区域。</p>
+            <p class="tl">以后 Codex 启动时会自动连接这个 server，并看到它暴露的工具。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">什么时候做成 skill？</h3>
+      <div class="step-cards">
+        <div class="step-card"><div class="step-num">1</div><div class="step-body"><strong>重复三次</strong><p>同一类流程反复让你解释，就该写成 skill。</p></div></div>
+        <div class="step-card"><div class="step-num">2</div><div class="step-body"><strong>需要参考资料</strong><p>流程要读模板、示例、风格指南或脚本，skill 比 prompt 更适合。</p></div></div>
+        <div class="step-card"><div class="step-num">3</div><div class="step-body"><strong>要分发给别人</strong><p>先用 skill 迭代，稳定后再打包成 plugin。</p></div></div>
+      </div>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">提示</span>
+          <pre><code><span class="code-line">$skill-creator</span>
+<span class="code-line">$skill-installer linear</span></code></pre>
+        </div>
+        <div class="translation-english"><span class="translation-label">大白话</span>
+          <div class="translation-lines">
+            <p class="tl">`$skill-creator` 用来创建新 skill。</p>
+            <p class="tl">`$skill-installer linear` 是安装 curated skill 的示例。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">大任务再考虑子智能体</h3>
+      <div class="icon-rows">
+        <div class="icon-row"><div class="icon-circle">读</div><div><strong><span class="term" data-definition="子智能体是由主 Codex 会话启动的并行 agent，用来处理独立探索、测试或分析任务。">子智能体</span>适合读重任务</strong><p>比如安全风险、测试缺口、可维护性三路并行审查。</p></div></div>
+        <div class="icon-row"><div class="icon-circle">噪</div><div><strong>隔离上下文噪音</strong><p>主线程保留决策，子智能体返回摘要，避免日志和探索过程淹没主线。</p></div></div>
+        <div class="icon-row"><div class="icon-circle">写</div><div><strong>写重任务要谨慎</strong><p>多个 agent 同时改代码容易冲突。并行写入前先分清文件边界。</p></div></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">自动化和 SDK 是下一层</h3>
+      <div class="badge-list">
+        <div class="badge-item"><span class="badge-code">codex exec</span><span class="badge-desc">脚本、CI、日志总结、一次性批处理。</span></div>
+        <div class="badge-item"><span class="badge-code">openai/codex-action@v1</span><span class="badge-desc">GitHub Actions 里跑 Codex，适合 PR 审查或 CI 修复建议。</span></div>
+        <div class="badge-item"><span class="badge-code">@openai/codex-sdk</span><span class="badge-desc">TypeScript 应用里控制 Codex 线程。</span></div>
+        <div class="badge-item"><span class="badge-code">openai-codex</span><span class="badge-desc">Python SDK，适合服务端或内部工具集成。</span></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="recap animate-in">
+        <span class="recap-eyebrow">本模块小结</span>
+        <ul class="recap-list">
+          <li>skill 管重复流程，plugin 管安装分发，MCP 管外部系统，automation 管定期任务。</li>
+          <li>MCP 可以通过 CLI 添加，也可以在 config.toml 里声明。</li>
+          <li>子智能体适合并行探索和审查，不适合无边界并行改代码。</li>
+          <li>CI 和程序化集成优先看 `codex exec`、GitHub Action 和 SDK。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">检查一下：重复流程该怎么沉淀？</h3>
+      <div class="quiz-container" id="quiz-m6">
+        <div class="scenario-block">
+          <div class="scenario-context"><span class="scenario-label">场景</span><p>你每周都让 Codex 按同一模板读取产品文档、生成课程、跑视觉检查。</p></div>
+          <div class="quiz-question-block" data-correct="c" data-explanation-right="对。这是典型可复用流程，适合做成 skill，稳定后再 plugin 化。" data-explanation-wrong="再想想：重复且有参考资料的流程，不应该长期靠手写 prompt。">
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>每周重新解释所有步骤。</span></button>
+              <button class="quiz-option" data-value="b" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>只把流程写进聊天记录。</span></button>
+              <button class="quiz-option" data-value="c" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>创建一个 skill，放入步骤、参考资料和验证规则。</span></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-m6')">提交答案</button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-m6')">再试一次</button>
+      </div>
+    </div>
+  </div>
+</section>

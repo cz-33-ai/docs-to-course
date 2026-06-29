@@ -1,0 +1,102 @@
+<section class="module" id="module-4">
+  <div class="module-content">
+    <div class="module-header">
+      <span class="module-number">04</span>
+      <h2 class="module-title">App、CLI、IDE、Web 怎么选</h2>
+      <p class="module-subtitle">入口选择像选交通工具：同一个目的地，不同路线的成本、上下文和审查方式不同。</p>
+    </div>
+
+    <div class="objectives animate-in">
+      <span class="objectives-eyebrow">学完本模块，你将能够</span>
+      <ul class="objectives-list">
+        <li>按任务类型选择 Codex App、CLI、IDE 扩展或 Web</li>
+        <li>知道 Local、Worktree、Cloud 三种运行模式的差异</li>
+        <li>判断什么时候该用工作树隔离改动</li>
+        <li>避免把需要登录的网页测试交给内置浏览器</li>
+      </ul>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">入口选择表</h3>
+      <div class="pattern-cards">
+        <div class="pattern-card"><div class="pattern-icon">桌</div><div class="pattern-title">Codex App</div><p class="pattern-desc">多线程、本地终端、diff 审查、工作树和非代码文件预览都在一个桌面界面。</p></div>
+        <div class="pattern-card"><div class="pattern-icon">终</div><div class="pattern-title">CLI</div><p class="pattern-desc">终端优先，适合当前目录快速启动、非交互脚本和命令流。</p></div>
+        <div class="pattern-card"><div class="pattern-icon">编</div><div class="pattern-title">IDE 扩展</div><p class="pattern-desc">编辑器上下文最强，适合围绕打开文件、选中代码和 TODO 迭代。</p></div>
+        <div class="pattern-card"><div class="pattern-icon">云</div><div class="pattern-title">Web / Cloud</div><p class="pattern-desc">适合把更大的任务放到远端环境跑，再回来看结果和 PR。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">三种运行目标</h3>
+      <div class="icon-rows">
+        <div class="icon-row"><div class="icon-circle">L</div><div><strong><span class="term" data-definition="Local 模式直接在当前项目目录里工作，适合你愿意让 Codex 立刻改本地文件的任务。">Local</span></strong><p>最快进入真实项目，但你要更认真看 diff。</p></div></div>
+        <div class="icon-row"><div class="icon-circle">W</div><div><strong><span class="term" data-definition="Worktree 是 Git 的独立工作目录，让同一个仓库可以并行存在多份改动。">Worktree</span></strong><p>适合尝试新想法或并行任务，不污染当前工作区。</p></div></div>
+        <div class="icon-row"><div class="icon-circle">C</div><div><strong><span class="term" data-definition="Cloud 模式在配置好的远端环境中运行任务，适合后台执行或从 GitHub/IDE 委派。">Cloud</span></strong><p>适合长任务、云端仓库和需要 PR 流程的团队协作。</p></div></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">CLI 和 App 的最短入口</h3>
+      <div class="translation-block animate-in">
+        <div class="translation-code"><span class="translation-label">命令</span>
+          <pre><code><span class="code-line">codex</span>
+<span class="code-line">codex app</span>
+<span class="code-line">codex app .</span>
+<span class="code-line">codex cloud exec --env ENV_ID "Summarize open bugs"</span></code></pre>
+        </div>
+        <div class="translation-english"><span class="translation-label">大白话</span>
+          <div class="translation-lines">
+            <p class="tl">`codex` 打开终端交互界面。</p>
+            <p class="tl">`codex app` 从终端启动桌面 App。</p>
+            <p class="tl">`codex app .` 让 App 打开当前工作目录。</p>
+            <p class="tl">`codex cloud exec` 把任务提交到指定云端环境。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">浏览器能力也要选对</h3>
+      <div class="badge-list">
+        <div class="badge-item"><span class="badge-code">In-app browser</span><span class="badge-desc">预览本地开发服务器、文件预览和不需要登录的公开页面。</span></div>
+        <div class="badge-item"><span class="badge-code">Browser use</span><span class="badge-desc">让 Codex 直接操作本地页面，适合前端验证和视觉反馈。</span></div>
+        <div class="badge-item"><span class="badge-code">Chrome extension</span><span class="badge-desc">需要用户自己的 Chrome profile、cookie、扩展或已登录页面时再用。</span></div>
+      </div>
+      <div class="callout callout-info">
+        <div class="callout-icon">i</div>
+        <div class="callout-content"><strong class="callout-title">别用错浏览器</strong><p>内置浏览器不适合需要登录态的远程网页。需要用户 cookie 时，应选择 Chrome 相关能力。</p></div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="recap animate-in">
+        <span class="recap-eyebrow">本模块小结</span>
+        <ul class="recap-list">
+          <li>App 适合综合工作台，CLI 适合终端流，IDE 适合编辑器上下文，Web 适合云端委派。</li>
+          <li>Local 直接改当前目录，Worktree 隔离尝试，Cloud 远端后台运行。</li>
+          <li>不确定改动会不会打断当前工作时，优先用 Worktree。</li>
+          <li>网页测试要根据登录态和页面位置选择内置浏览器或 Chrome。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="screen">
+      <h3 class="screen-heading">检查一下：哪个入口最合适？</h3>
+      <div class="quiz-container" id="quiz-m4">
+        <div class="scenario-block">
+          <div class="scenario-context"><span class="scenario-label">场景</span><p>你正在 VS Code 里看一个组件，想让 Codex 根据当前打开的文件改一个 TODO。</p></div>
+          <div class="quiz-question-block" data-correct="b" data-explanation-right="对。IDE 扩展能利用当前编辑器上下文和选中文件。" data-explanation-wrong="再想想：这个任务的核心上下文就在编辑器里。">
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="a" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>Web / Cloud，因为所有任务都应该远端跑。</span></button>
+              <button class="quiz-option" data-value="b" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>IDE 扩展，因为它能贴近打开文件和选中代码。</span></button>
+              <button class="quiz-option" data-value="c" onclick="selectOption(this)"><div class="quiz-option-radio"></div><span>只用 Chrome extension。</span></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+        </div>
+        <button class="quiz-check-btn" onclick="checkQuiz('quiz-m4')">提交答案</button>
+        <button class="quiz-reset-btn" onclick="resetQuiz('quiz-m4')">再试一次</button>
+      </div>
+    </div>
+  </div>
+</section>
