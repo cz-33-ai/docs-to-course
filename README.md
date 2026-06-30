@@ -21,30 +21,25 @@ For the evaluation details and exact reproduction prompt, see [`COMPARISON.md`](
 
 ## Why this matters for developer experience
 
-Reference documentation is optimized for lookup. That is useful when developers already know what they are searching for. New users usually do not.
+Reference documentation is optimized for lookup: complete, precise, and organized around concepts or APIs. That works well once developers already know what they are looking for. New developers usually do not. They need a guided path: get a first win, understand the mental model, try the core workflows, then learn how to customize and troubleshoot.
 
-They need a route:
+`docs-to-course` turns reference documentation into that learning path. It reads the docs as source material, re-sequences them into a progressive course, and adds interactive teaching elements such as workflow diagrams, scenario quizzes, command-to-plain-English blocks, glossary hints, learning objectives, and recaps.
 
-1. Get a first win.
-2. Understand the mental model.
-3. Learn the daily workflows.
-4. Choose the right surface or command.
-5. Customize safely.
-6. Troubleshoot with evidence.
+The goal is not to replace official documentation. The goal is to create an onboarding layer on top of it — especially useful for developer education, localization, workshops, and product launches where users need to become productive quickly.
 
-`docs-to-course` performs that transformation: **reference tree → learning path**. It is designed for developer onboarding, product education, and localized technical learning, especially when a product has strong documentation but a steep first-use curve.
+## Case study: Chinese Codex onboarding
 
-## For OpenAI Codex onboarding
+The first case study uses the OpenAI Codex documentation as source material and generates a Mandarin-language onboarding course for developers who are new to Codex.
 
-The Codex course is an independent, unofficial educational demo. It is designed for Mandarin-speaking developers who want to understand:
+The course is designed around practical developer questions:
 
-- what Codex is useful for;
-- how to choose between App, CLI, IDE extension, and Web / Cloud;
-- how sandboxing, approvals, models, and reasoning effort affect the workflow;
-- how to use `AGENTS.md`, `config.toml`, rules, hooks, skills, MCP, and SDKs;
-- how to review diffs, inspect logs, and avoid unsafe full-access defaults.
+- What is Codex good at?
+- Should I start from the App, CLI, IDE extension, or Web?
+- How do sandboxing and approvals affect what Codex can do?
+- How should I write a first task?
+- How do AGENTS.md, config files, rules, and hooks shape Codex behavior?
 
-The goal is not to replace official documentation. The goal is to show how agent-assisted developer education can make official docs easier to learn from, localize, and reuse.
+This is an independent, unofficial educational demo. It is not affiliated with or endorsed by OpenAI.
 
 ## How it works
 
