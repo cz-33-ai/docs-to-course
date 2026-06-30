@@ -6,7 +6,7 @@
 
 The first case study is **Chinese Codex 101**: a Mandarin onboarding course for OpenAI Codex users, generated from the same source documentation by two different AI runtimes — Claude and OpenAI Codex — using the same skill and the same one-shot prompt.
 
-![Docs-to-course preview](./assets/course-preview.png)
+![Docs-to-course preview](./assets/docs-to-course-demo.gif)
 
 ## See it
 
